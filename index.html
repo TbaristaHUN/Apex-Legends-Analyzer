@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex // Analyzer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&amp;family=Fira+Sans:wght@100..900&amp;family=Orbitron:wght@400..900&amp;family=Roboto:wght@100..900&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/homepage.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .mini-tab-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 107, 0, 0.35);
+            color: #94a3b8;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 0.25rem 0.55rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .mini-tab-btn.active {
+            background: rgba(255, 107, 0, 0.2);
+            border-color: #ff6b00;
+            color: #ff6b00;
+        }
+        .lang-switcher {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid rgba(255, 107, 0, 0.45);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-left: 0.5rem;
+        }
+        .lang-switch-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.3rem 0.55rem;
+            cursor: pointer;
+        }
+        .lang-switch-btn.active {
+            background: #ff6b00;
+            color: #0f172a;
+        }
+    </style>
+</head>
+
+<body>
+
+<header id="main-header">
+
+    <div id="header-content">
+        <a href="index.html" id="logo">Apex//Analyzer</a>
+        <h2 id="main-title" data-i18n="hero.subtitle">Dominate the Apex Games with data</h2>
+    </div>
+
+    <nav>
+        <ul style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <li>
+                <a href="meta.html" class="dash-btn" data-i18n="nav.meta">
+                    Pro Meta Radar
+                </a>
+            </li>
+            <li>
+                <a href="analyze.html" class="dash-btn" data-i18n="nav.dashboard">
+                    Enter Dashboard
+                </a>
+            </li>
+            <li>
+                <div class="lang-switcher" aria-label="Language Switcher">
+                    <button type="button" class="lang-switch-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+                    <button type="button" class="lang-switch-btn" data-lang="hu" onclick="setLanguage('hu')">HU</button>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+</header>
+
+
+<div class="live-info-banner">
+
+    <a href="https://apexlegendsstatus.com"
+       target="_blank"
+       class="banner-item banner-link">
+
+        <span id="server-dot"
+              class="status-indicator dot-green"></span>
+
+        <span class="banner-label" data-i18n="banner.server">
+            EU SERVER:
+        </span>
+
+        <strong id="server-status-text">
+            ONLINE
+        </strong>
+
+    </a>
+
+    <div class="banner-divider">|</div>
+
+    <a href="https://algs.ea.com/en"
+       id="algs-event-link"
+       target="_blank"
+       class="banner-item banner-link">
+
+        <span class="banner-tag red-tag">
+            ALGS
+        </span>
+
+        <span id="algs-event-text" data-i18n="banner.algs">
+            ALGS Official Competitive Schedule
+        </span>
+
+    </a>
+
+    <div class="banner-divider">|</div>
+
+    <a href="https://www.ea.com/games/apex-legends/news"
+       id="latest-news-link"
+       target="_blank"
+       class="banner-item banner-link">
+
+        <span class="banner-tag yellow-tag">
+            PATCH
+        </span>
+
+        <span id="latest-news-text" data-i18n="banner.patch">
+            Latest Apex News &amp; Patch Notes
+        </span>
+
+    </a>
+
+</div>
+
+
+
+<div id="main">
+
+<div class="live-hub-container">
+
+    <div class="card countdown-card">
+
+        <div id="countdown-display">
+
+            <h3 class="card-title-red" data-i18n="home.season_live">
+                SEASON 31 is live
+            </h3>
+
+            <p class="card-subtitle" data-i18n="home.season_sub">
+                TIME REMAINING UNTIL NEXT SEASON
+            </p>
+
+            <div class="countdown-grid">
+
+                <div>
+                    <span id="cd-days" class="timer-number-red">00</span>
+                    <span class="timer-label" data-i18n="home.days">DAYS</span>
+                </div>
+
+                <div>
+                    <span id="cd-hours" class="timer-number-red">00</span>
+                    <span class="timer-label" data-i18n="home.hours">HOURS</span>
+                </div>
+
+                <div>
+                    <span id="cd-mins" class="timer-number-red">00</span>
+                    <span class="timer-label" data-i18n="home.mins">MINS</span>
+                </div>
+
+                <div>
+                    <span id="cd-secs" class="timer-number-red">00</span>
+                    <span class="timer-label" data-i18n="home.secs">SECS</span>
+                </div>
+
+            </div>
+
+            <div id="player-quick-widget" class="pro-tip-box" style="text-align: left; padding: 0.75rem;">
+                Loading player hub...
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card map-card">
+
+        <h3 class="card-title-yellow" data-i18n="home.map_title">
+            LIVE MAP ROTATION
+        </h3>
+
+        <p class="card-subtitle" data-i18n="home.map_sub">
+            CURRENT BATTLE ROYALE MAP
+        </p>
+
+        <div id="map-info"
+             class="map-info-box">
+
+            Loading map...
+
+        </div>
+
+    </div>
+
+    <div class="card featured-weapon-card">
+        
+        <div id="featured-weapon-content">
+
+            Loading featured weapon...
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<footer id="footer">
+
+    <p class="footer-title" data-i18n="footer.modules">
+        APEX//ANALYZER MODULES
+    </p>
+
+    <nav class="footer-nav">
+
+        <a href="analyze.html" data-i18n="footer.tracker">Player Tracker</a>
+
+        <a href="weapons.html" data-i18n="footer.weapons">Weapon Database</a>
+
+        <a href="analyze.html" data-i18n="footer.comparison">Weapon Comparison</a>
+
+        <a href="tierlist.html" data-i18n="footer.tierlist">Weapon Tier List</a>
+
+        <a href="meta.html" data-i18n="nav.meta">Pro Meta Radar</a>
+
+    </nav>
+
+    <p class="footer-copy">
+        © 2026 Apex//Analyzer. All Rights Reserved.
+    </p>
+
+    <p class="footer-copy" data-i18n="footer.thesis">
+        Full-Stack Web Application developed as a Bachelor's Thesis Project
+    </p>
+
+    <p class="footer-copy" data-i18n="footer.uni">
+        Gábor Dénes University
+    </p>
+
+    <br>
+
+    <p class="footer-copy" data-i18n="footer.dev">
+        Developed by Tibor Jenei
+    </p>
+
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/homepage.js"></script>
+<script src="js/playerWidget.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weapon Details | Apex//Analyzer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&amp;family=Roboto:wght@300;400;500;700&amp;display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/weapon-details.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+<header id="main-header">
+    <div id="header-content">
+        <a href="index.html" id="logo">
+            Apex//Analyzer
+        </a>
+
+        <h2 id="main-title" data-i18n="wdetails.subtitle">
+            Weapon Analysis
+        </h2>
+    </div>
+
+    <nav aria-label="Main navigation">
+        <ul>
+            <li>
+                <a href="index.html" class="dash-btn" data-i18n="nav.home">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="weapons.html" class="dash-btn" data-i18n="nav.weapons">
+                    Weapon Database
+                </a>
+            </li>
+
+            <li>
+                <a href="tierlist.html" class="dash-btn" data-i18n="nav.tierlist">
+                    Tier List
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<main class="weapon-details-page">
+
+    <section id="weapon-details-loading" class="weapon-details-message">
+        Loading weapon details...
+    </section>
+
+    <section id="weapon-details-error" class="weapon-details-message error-message" hidden>
+        Weapon details are currently unavailable.
+    </section>
+
+    <article id="weapon-details-content" class="weapon-details-content" hidden>
+
+        <div class="weapon-details-hero">
+
+            <div class="weapon-details-heading">
+                <p class="weapon-details-eyebrow">
+                    APEX//ANALYZER DATABASE
+                </p>
+
+                <h1 id="weapon-detail-name">
+                    Weapon
+                </h1>
+
+                <p id="weapon-detail-class" class="weapon-detail-class">
+                    Weapon Class
+                </p>
+            </div>
+
+            <div class="weapon-detail-rating">
+
+                <span
+                    id="weapon-detail-tier"
+                    class="weapon-detail-tier"
+                    data-tier="C"
+                >
+                    C TIER
+                </span>
+
+                <div id="weapon-detail-stars" class="weapon-detail-stars">
+                    ☆☆☆☆☆
+                </div>
+
+                <div class="weapon-detail-score">
+                    <span data-i18n="home.meta_score">META SCORE</span>
+
+                    <strong id="weapon-detail-meta-score">
+                        0 / 10
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <section class="weapon-detail-section">
+
+            <div class="weapon-detail-section-heading">
+                <p data-i18n="wd.perf_profile">PERFORMANCE PROFILE</p>
+                <h2 data-i18n="wd.core_stats">CORE STATISTICS</h2>
+            </div>
+
+            <div class="weapon-detail-stat-grid">
+
+                <div class="weapon-detail-stat">
+                    <span>DPS</span>
+                    <strong id="weapon-detail-dps">0</strong>
+                    <small data-i18n="wd.dps_desc">Theoretical body-shot damage per second</small>
+                </div>
+
+                <div class="weapon-detail-stat">
+                    <span>RPM</span>
+                    <strong id="weapon-detail-rpm">0</strong>
+                    <small data-i18n="wd.rpm_desc">Rounds fired per minute</small>
+                </div>
+
+                <div class="weapon-detail-stat">
+                    <span data-i18n="home.body_damage">BODY DAMAGE</span>
+                    <strong id="weapon-detail-body">0</strong>
+                    <small data-i18n="wd.body_desc">Damage caused by a body hit</small>
+                </div>
+
+                <div class="weapon-detail-stat">
+                    <span data-i18n="wd.head_lbl">HEAD DAMAGE</span>
+                    <strong id="weapon-detail-head">0</strong>
+                    <small data-i18n="wd.head_desc">Damage caused by a headshot</small>
+                </div>
+
+                <div class="weapon-detail-stat">
+                    <span data-i18n="wd.leg_lbl">LEG DAMAGE</span>
+                    <strong id="weapon-detail-leg">0</strong>
+                    <small data-i18n="wd.leg_desc">Damage caused by a leg hit</small>
+                </div>
+
+                <div class="weapon-detail-stat">
+                    <span data-i18n="wd.hs_mult">HEADSHOT MULTIPLIER</span>
+                    <strong id="weapon-detail-head-multiplier">0×</strong>
+                    <small data-i18n="wd.hs_desc">Head damage divided by body damage</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="weapon-detail-section weapon-combat-section">
+
+    <div class="weapon-section-label" data-i18n="wd.perf_profile">
+        PERFORMANCE ANALYSIS
+    </div>
+
+    <h2 data-i18n="wd.combat_profile">
+        COMBAT PROFILE
+    </h2>
+
+    <div class="weapon-combat-grid">
+
+        <div class="weapon-combat-card">
+
+            <h3 data-i18n="wd.strengths">Strengths</h3>
+
+            <ul id="weapon-strengths">
+
+            </ul>
+
+        </div>
+
+        <div class="weapon-combat-card">
+
+            <h3 data-i18n="wd.weaknesses">Weaknesses</h3>
+
+            <ul id="weapon-weaknesses">
+
+            </ul>
+
+        </div>
+
+        <div class="weapon-combat-card">
+
+            <h3 data-i18n="wd.playstyle">Recommended Playstyle</h3>
+
+            <p id="weapon-playstyle">
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <section class="weapon-detail-section">
+
+            <div class="weapon-detail-section-heading">
+                <p data-i18n="wd.ammo_cap">AMMUNITION CAPACITY</p>
+                <h2 data-i18n="wd.mag_sizes">MAGAZINE SIZES</h2>
+            </div>
+
+            <div class="weapon-magazine-grid">
+
+                <div class="weapon-magazine-level">
+                    <span data-i18n="wd.base">BASE</span>
+                    <strong id="weapon-mag-base">0</strong>
+                </div>
+
+                <div class="weapon-magazine-level">
+                    <span>LEVEL I</span>
+                    <strong id="weapon-mag-level1">0</strong>
+                </div>
+
+                <div class="weapon-magazine-level">
+                    <span>LEVEL II</span>
+                    <strong id="weapon-mag-level2">0</strong>
+                </div>
+
+                <div class="weapon-magazine-level">
+                    <span>LEVEL III</span>
+                    <strong id="weapon-mag-level3">0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="weapon-detail-section weapon-analysis-section">
+
+            <div class="weapon-detail-section-heading">
+                <p data-i18n="wd.stat_interp">STATISTICAL INTERPRETATION</p>
+                <h2 data-i18n="wd.summary">ANALYZER SUMMARY</h2>
+            </div>
+
+            <p id="weapon-analysis-text" class="weapon-analysis-text">
+                Analysis unavailable.
+            </p>
+
+            <div class="weapon-analysis-notice" data-i18n="tierlist.notice">
+                The Meta Score is an experimental statistical rating created
+                for Apex//Analyzer. It is not an official Respawn Entertainment
+                or Electronic Arts weapon ranking.
+            </div>
+
+        </section>
+
+        <section class="weapon-detail-section weapon-methodology-section">
+
+    <div class="weapon-detail-section-heading">
+        <p data-i18n="tierlist.method_eyebrow">METHODOLOGY</p>
+        <h2 data-i18n="wd.how_works">HOW THE ANALYZER WORKS</h2>
+    </div>
+
+    <div class="methodology-grid">
+
+        <article class="methodology-card">
+            <h3 data-i18n="home.meta_score">META SCORE</h3>
+
+            <p data-i18n="wd.m_meta_body">
+                The Meta Score is a custom statistical rating developed
+                for Apex//Analyzer. The current model evaluates body damage,
+                fire rate and Level III magazine capacity.
+            </p>
+        </article>
+
+        <article class="methodology-card">
+            <h3 data-i18n="wd.m_dps_title">DPS CALCULATION</h3>
+
+            <p data-i18n="wd.m_dps_body">
+                Theoretical DPS is calculated from body damage and rounds
+                per minute using the following formula:
+            </p>
+
+            <div class="methodology-formula">
+                DPS = Body Damage × RPM ÷ 60
+            </div>
+        </article>
+
+        <article class="methodology-card">
+            <h3 data-i18n="wd.m_tier_title">TIER CLASSIFICATION</h3>
+
+            <p data-i18n="wd.m_tier_body">
+                Weapons are grouped according to their Analyzer Score:
+            </p>
+
+            <ul class="methodology-tier-list">
+                <li><strong>S Tier:</strong> 9–10 <span data-i18n="wd.points">points</span></li>
+                <li><strong>A Tier:</strong> 7–8 <span data-i18n="wd.points">points</span></li>
+                <li><strong>B Tier:</strong> 5–6 <span data-i18n="wd.points">points</span></li>
+                <li><strong>C Tier:</strong> 0–4 <span data-i18n="wd.points">points</span></li>
+            </ul>
+        </article>
+
+        <article class="methodology-card">
+            <h3 data-i18n="tierlist.m4_title">MODEL LIMITATIONS</h3>
+
+            <p data-i18n="tierlist.m4_body">
+                The current model does not yet account for recoil, reload
+                time, projectile speed, attachments, effective range,
+                player accuracy or weapon-class-specific behavior.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+        <div class="weapon-detail-actions">
+
+            <a href="weapons.html" class="weapon-detail-secondary-button" data-i18n="wd.back_btn">
+                ← Back to Weapon Database
+            </a>
+
+            <a href="analyze.html#weapon-comparison" class="supplybin-button" data-i18n="footer.comparison">
+                Compare Weapons
+            </a>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer id="footer">
+
+    <p class="footer-title" data-i18n="footer.modules">
+        APEX//ANALYZER MODULES
+    </p>
+
+    <nav class="footer-nav">
+
+        <a href="index.html" data-i18n="footer.tracker">Player Tracker</a>
+
+        <a href="weapons.html" data-i18n="footer.weapons">Weapon Database</a>
+
+        <a href="analyze.html" data-i18n="footer.comparison">Weapon Comparison</a>
+
+        <a href="tierlist.html" data-i18n="footer.tierlist">Weapon Tier List</a>
+
+    </nav>
+
+    <p class="footer-copy">
+        © 2026 Apex//Analyzer. All Rights Reserved.
+    </p>
+
+    <p class="footer-copy" data-i18n="footer.thesis">
+        Full-Stack Web Application developed as a Bachelor's Thesis Project
+    </p>
+
+    <p class="footer-copy" data-i18n="footer.uni">
+        Gábor Dénes University
+    </p>
+
+    <br>
+
+    <p class="footer-copy" data-i18n="footer.dev">
+        Developed by Tibor Jenei
+    </p>
+
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/weapon-details.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&amp;family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;family=Orbitron:wght@400..900&amp;family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+   
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <header id="main-header">
+        <div id="header-content">
+            <a href="index.html" id="logo">Apex//Analyzer</a>
+            <h2 id="main-title" data-i18n="hero.subtitle">Dominate the Apex Games with data</h2>
+        </div>
+        <div>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="meta.html" data-i18n="nav.meta">Pro Meta Radar</a>
+                    </li>
+                    <li>
+                        <a href="index.html" data-i18n="nav.return_main">Return to the main page</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+    <section id="dashboard-section">
+
+        <div class="dashboard-grid">
+            
+            <div class="card player-card" id="player-tracker">
+                <h3 data-i18n="dash.tracker_title">Player Tracker</h3>
+
+                <div class="input-group">
+                    <label for="playerNameInput" data-i18n="dash.player_lbl">Player Name:</label>
+                    <input type="text" id="playerNameInput" data-i18n-placeholder="dash.player_placeholder" placeholder="Enter player name..." required>
+                </div>
+
+                <button
+                    class="supplybin-button"
+                    id="search-player-btn"
+                    onclick="searchPlayer()"
+                    data-i18n="dash.search_btn"
+                >
+                    Search player
+                </button>
+
+                <div id="playerStatsDisplay" class="player-stats-display">
+
+                    <h4 id="resPlayerName" class="player-name-title"></h4>
+
+                    <p class="stat-text">
+                        <span data-i18n="dash.main_legend">Main Legend:</span>
+                        <span id="resPlayerLegend" class="highlight-yellow"></span>
+                    </p>
+
+                    <p class="stat-text">
+                        <span data-i18n="dash.level">Level:</span>
+                        <span id="resPlayerLevel" class="highlight-bold"></span>
+                    </p>
+
+                    <p class="stat-text">
+                        <span data-i18n="dash.rank">Rank:</span>
+                        <span id="resPlayerRank" class="highlight-bold"></span>
+                    </p>
+
+                    <p class="stat-text">
+                        <span data-i18n="dash.platform">Platform:</span>
+                        <span id="resPlayerPlatform" class="highlight-yellow">
+                            N/A
+                        </span>
+                    </p>
+
+                    <div id="bannerTrackersContainer" class="banner-trackers"></div>
+
+                    <div class="icons-container">
+                        <img id="resLegendImg"
+                             src=""
+                             alt="Legend Icon"
+                             class="stats-icon legend-icon" />
+
+                        <img id="resRankImg"
+                             src=""
+                             alt="Rank Icon"
+                             class="stats-icon legend-icon" />
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="card weapon-comparison-card" id="weapon-comparison">
+                <h3 data-i18n="dash.compare_title">Weapon Comparison</h3>
+                
+                <div class="input-group">
+                    <label for="compare-weapon-1" data-i18n="dash.weapon1">Weapon 1:</label>
+                    <select id="compare-weapon-1"></select>
+                </div>
+
+                <div class="input-group">
+                    <label for="compare-weapon-2" data-i18n="dash.weapon2">Weapon 2:</label>
+                    <select id="compare-weapon-2"></select>
+                </div>
+
+                <button class="supplybin-button" onclick="searchWeapon()" data-i18n="dash.compare_btn">Compare</button>
+
+                <div id="comparison-result" class="comparison-result">
+                    <p class="comparison-placeholder" data-i18n="dash.compare_placeholder">Select two weapons to compare</p>
+                </div>
+            </div>
+
+            <div class="card weapon-comparison-card" id="dps-calculator">
+                <h3 data-i18n="dash.calc_title">DPS Calculator</h3>
+                
+                <div class="input-group">
+                    <label for="weapon-select" data-i18n="dash.weapon_lbl">Weapon:</label>
+                    <select id="weapon-select"></select>
+                </div>
+
+                <div class="input-group">
+                    <label for="hit-zone" data-i18n="dash.hitzone_lbl">Hit Zone:</label>
+                    <select id="hit-zone">
+                        <option value="body">Body</option>
+                        <option value="head">Head</option>
+                        <option value="leg">Leg</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="mag-level" data-i18n="dash.mag_lbl">Magazine:</label>
+                    <select id="mag-level">
+                        <option value="base">Base Mag</option>
+                        <option value="level1">Level 1</option>
+                        <option value="level2">Level 2</option>
+                        <option value="level3">Level 3</option>
+                    </select>
+                </div>
+
+                <button class="supplybin-button" onclick="searchTriggered()" data-i18n="dash.calc_btn">Calculate</button>
+
+                <div id="calculator-result" class="calculator-result">
+                    <p class="calculator-placeholder" data-i18n="dash.calc_placeholder">Select weapon and press Calculate</p>
+                </div>
+            </div>
+
+            <!-- LIVE SESSION & MATCH TRACKER -->
+            <div class="card session-tracker-card" id="live-session-tracker">
+                <div class="session-header">
+                    <div>
+                        <h3 data-i18n="dash.session_title">Live Session &amp; Match Tracker</h3>
+                        <p class="session-subtitle" data-i18n="dash.session_sub">Tracks Kills, Damage &amp; RP delta per match via database snapshots</p>
+                    </div>
+                    <span id="session-status-badge" class="session-badge">OFFLINE</span>
+                </div>
+
+                <div id="session-idle-panel" class="session-idle">
+                    <p data-i18n="dash.session_idle">Search a player in Player Tracker, then start a live session to track match-by-match progress.</p>
+                    <button class="supplybin-button" id="start-session-btn" data-i18n="dash.start_session">Start Live Session</button>
+                </div>
+
+                <div id="session-active-panel" style="display: none;">
+                    <div class="session-kpis">
+                        <div class="session-kpi-box"><span data-i18n="dash.matches">Matches</span><strong id="session-matches">0</strong></div>
+                        <div class="session-kpi-box"><span data-i18n="dash.kills">Kills</span><strong id="session-kills">+0</strong></div>
+                        <div class="session-kpi-box"><span data-i18n="dash.damage">Damage</span><strong id="session-damage">+0</strong></div>
+                        <div class="session-kpi-box"><span data-i18n="dash.net_rp">Net RP</span><strong id="session-rp">+0</strong></div>
+                    </div>
+
+                    <div class="session-controls">
+                        <span id="session-sync-timer">Next auto-sync in 60s</span>
+                        <div class="session-btn-group">
+                            <button class="supplybin-button" id="sync-session-btn" data-i18n="dash.sync_session">Sync Now</button>
+                            <button class="supplybin-button session-end-btn" id="end-session-btn" data-i18n="dash.end_session">End Session</button>
+                        </div>
+                    </div>
+
+                    <div id="session-match-list" class="session-match-list"></div>
+                </div>
+            </div>
+
+            <div class="calculator-info-panel">
+                <h4 data-i18n="session.method_title">HOW LIVE SESSION TRACKING WORKS</h4>
+                <p data-i18n="session.method_body">
+                    When you start a session, the backend captures a baseline snapshot of your
+                    career statistics from the official Mozambique API and stores it in PostgreSQL.
+                    Every 60 seconds (or upon manual sync), a new snapshot is compared against the
+                    previous state to calculate match-by-match deltas:
+                </p>
+
+                <div class="calculator-formula">
+                    Δ Stat = Current API Value − Previous Snapshot Value
+                </div>
+
+                <p class="calculator-limitations" data-i18n="session.method_note">
+                    Accuracy note: The external API only exposes stats equipped on your active
+                    Legend's banner trackers. For exact per-match Kills and Damage tracking,
+                    equip both trackers in-game before starting a session.
+                </p>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+    <footer id="footer">
+
+    <p class="footer-title" data-i18n="footer.modules">
+        APEX//ANALYZER MODULES
+    </p>
+
+    <nav class="footer-nav">
+        <a href="index.html" data-i18n="footer.tracker">Player Tracker</a>
+        <a href="weapons.html" data-i18n="footer.weapons">Weapon Database</a>
+        <a href="analyze.html" data-i18n="footer.comparison">Weapon Comparison</a>
+        <a href="tierlist.html" data-i18n="footer.tierlist">Weapon Tier List</a>
+        <a href="meta.html" data-i18n="nav.meta">Pro Meta Radar</a>
+    </nav>
+
+    <p class="footer-copy">
+        © 2026 Apex//Analyzer. All Rights Reserved.
+    </p>
+
+    <p class="footer-copy" data-i18n="footer.thesis">
+        Full-Stack Web Application developed as a Bachelor's Thesis Project
+    </p>
+
+    <p class="footer-copy" data-i18n="footer.uni">
+        Gábor Dénes University
+    </p>
+
+    <br>
+
+    <p class="footer-copy" data-i18n="footer.dev">
+        Developed by Tibor Jenei
+    </p>
+
+</footer>
+    <script src="js/config.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/sessionTracker.js"></script>
+</body>
+</html>

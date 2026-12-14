@@ -1,0 +1,235 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #1a1a1f;
+    font-family: 'Orbitron', sans-serif;
+}
+
+#logo {
+    color: #f5f5f7;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 2.2rem;
+    font-weight: bold;
+    font-family: 'Orbitron', sans-serif;
+    padding: 10px;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 2px rgb(227, 255, 253);
+}
+
+#main-title {
+    color: #88888e;  
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 400;   
+    display: flex;
+    margin: 0 10px 10px 10px; 
+}
+
+#main-header {
+    background-color: #16161a;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #f5f5f7;
+    text-decoration: none;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+header a {
+    color: #f5f5f7;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    padding: 12px;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.35);
+}
+
+header ul {
+    list-style: none;
+}
+
+.dash-btn {
+    padding: 10px 20px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.dash-btn:hover {
+    background-color: #ff2a2a;
+    color: #f5f5f7;
+}
+
+.card h3 {
+    color: #f5f5f7; 
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    text-align: center;
+    margin: 0;
+}
+
+.card {
+    flex: 1;
+    justify-content: flex-start;
+    width: 350px;
+    min-width: 320px;
+    max-width: 380px;
+    min-height: 480px;
+    background: rgba(18, 18, 20, 0.9);
+    border: 1px solid #d35400;
+    border-radius: 8px;
+    padding: 25px 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.player-tracker {
+    flex: 1.1; 
+    align-self: stretch;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #ff4d4d;
+    box-shadow: 0 10px 40px rgba(255, 77, 77, 0.2);
+}
+
+#player-tracker,
+#weapon-comparison,
+#dps-calculator {
+    scroll-margin-top: 120px;
+}
+
+#footer {
+    background:#1a1a1f;
+    border-top:1px solid #232329;
+    padding:35px 20px;
+    margin-top:40px;
+}
+
+.footer-content{
+    max-width:1200px;
+    margin:auto;
+}
+
+.footer-title {
+    color:#da291c;
+    text-align:center;
+    font-family:'Orbitron',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:.8rem;
+    margin-bottom:25px;
+}
+
+.footer-navigation {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px 35px;
+    margin-bottom:25px;
+}
+
+.footer-navigation a {
+    color:#88888e;
+    text-decoration:none;
+    font-family:'Orbitron',sans-serif;
+    font-size:.82rem;
+    text-transform:uppercase;
+    transition:.25s;
+
+}
+
+.footer-navigation a:hover {
+    color:#ffbc0d;
+
+}
+
+#copyright{
+    text-align:center;
+    color:#bcbcbc;
+    font-size:0.85rem;
+    line-height:1.7;
+    margin-top:30px;
+    padding:20px;
+}
+
+#footer {
+    margin-top: 80px;
+    padding: 45px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,.08);
+    background: #16161a;
+}
+
+.footer-title{
+    margin-bottom:28px;
+    color:#da291c;
+    font-family:'Orbitron',sans-serif;
+    font-size:.75rem;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+.footer-nav{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:28px;
+    margin-bottom:35px;
+}
+
+.footer-nav a{
+    color:#9b9ba3;
+    text-decoration:none;
+    text-transform:uppercase;
+    font-family:'Orbitron',sans-serif;
+    font-size:.72rem;
+    transition:.25s;
+}
+
+.footer-nav a:hover{
+    color:#ffffff;
+}
+
+.footer-copy{
+    margin:10px 0;
+    color:#7f7f87;
+    font-size:.78rem;
+    line-height:1.7;
+}
+
+@media(max-width:768px){
+
+.footer-nav{
+    flex-direction:column;
+    gap:14px;
+}
+
+.footer-copy{
+    font-size:.72rem;
+}
+
+}

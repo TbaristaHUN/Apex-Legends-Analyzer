@@ -1,0 +1,20 @@
+[
+  {
+    "version": "v1.4",
+    "title": "Bilingual Interface (HU / EN)",
+    "status": "In Progress",
+    "description": "Full Hungarian and English language switcher with persistent user preference."
+  },
+  {
+    "version": "v1.5",
+    "title": "Historical Session Analytics",
+    "status": "Planned",
+    "description": "Long-term K/D and RP trend charts powered by archived PostgreSQL session snapshots."
+  },
+  {
+    "version": "v1.6",
+    "title": "Legend Counter-Pick Matrix",
+    "status": "Planned",
+    "description": "Tactical matchup recommendations based on current ranked and ALGS team compositions."
+  }
+]

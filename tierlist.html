@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weapon Tier List | Apex//Analyzer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&amp;family=Roboto:wght@300;400;500;700&amp;display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/tierlist.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+<header id="main-header">
+    <div id="header-content">
+        <a href="index.html" id="logo">Apex//Analyzer</a>
+        <h2 id="main-title" data-i18n="tierlist.subtitle">Weapon Analytics</h2>
+    </div>
+
+    <nav>
+        <ul>
+            <li>
+                <a href="index.html" class="dash-btn" data-i18n="nav.home">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="analyze.html" class="dash-btn" data-i18n="nav.dashboard_short">
+                    Dashboard
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<main class="tier-list-page">
+
+    <section class="tier-list-header">
+        <p class="tier-list-eyebrow">APEX//ANALYZER DATABASE</p>
+
+        <h1 data-i18n="tierlist.title">WEAPON TIER LIST</h1>
+
+        <section class="tier-stats-section">
+
+    <div class="tier-stats-grid">
+
+        <div class="tier-stat-card">
+            <span data-i18n="tierlist.stat_weapons">WEAPONS</span>
+            <strong id="tier-weapon-count">--</strong>
+        </div>
+
+        <div class="tier-stat-card">
+            <span data-i18n="tierlist.stat_dps">AVERAGE DPS</span>
+            <strong id="tier-average-dps">--</strong>
+        </div>
+
+        <div class="tier-stat-card">
+            <span data-i18n="tierlist.stat_top">TOP META</span>
+            <strong id="tier-top-weapon">--</strong>
+        </div>
+
+        <div class="tier-stat-card">
+            <span data-i18n="tierlist.stat_classes">WEAPON CLASSES</span>
+            <strong id="tier-class-count">--</strong>
+        </div>
+
+    </div>
+
+</section>
+
+        <p data-i18n="tierlist.desc">
+            Statistical ranking generated from the current weapon database.
+        </p>
+    </section>
+
+    <section id="tier-list-container" class="tier-list-container">
+        <p class="tier-list-loading">
+            Loading weapon rankings...
+        </p>
+    </section>
+
+<section class="tier-methodology">
+
+    <div class="tier-methodology-header">
+        <p data-i18n="tierlist.method_eyebrow">METHODOLOGY</p>
+        <h2 data-i18n="tierlist.method_title">HOW THE TIER LIST IS GENERATED</h2>
+    </div>
+
+    <div class="tier-methodology-grid">
+
+        <article class="tier-methodology-card">
+            <h3 data-i18n="tierlist.m1_title">STATISTICAL MODEL</h3>
+
+            <p data-i18n="tierlist.m1_body">
+                Every weapon receives a custom Analyzer Score based on
+                selected attributes stored in the Apex//Analyzer database.
+            </p>
+        </article>
+
+        <article class="tier-methodology-card">
+            <h3 data-i18n="tierlist.m2_title">SCORE INPUTS</h3>
+
+            <p data-i18n="tierlist.m2_body">
+                The current model evaluates body damage, rounds per minute
+                and Level III magazine capacity.
+            </p>
+        </article>
+
+        <article class="tier-methodology-card">
+            <h3 data-i18n="tierlist.m3_title">TIER THRESHOLDS</h3>
+
+            <ul>
+                <li><strong>S Tier:</strong> 9–10 points</li>
+                <li><strong>A Tier:</strong> 7–8 points</li>
+                <li><strong>B Tier:</strong> 5–6 points</li>
+                <li><strong>C Tier:</strong> 0–4 points</li>
+            </ul>
+        </article>
+
+        <article class="tier-methodology-card">
+            <h3 data-i18n="tierlist.m4_title">MODEL LIMITATIONS</h3>
+
+            <p data-i18n="tierlist.m4_body">
+                The current score does not yet account for recoil, reload
+                time, projectile speed, attachments, range, accuracy or
+                weapon-class-specific behavior.
+            </p>
+        </article>
+
+    </div>
+
+    <div class="tier-methodology-notice" data-i18n="tierlist.notice">
+        The Analyzer Tier List is an experimental statistical model.
+        It is not an official Electronic Arts or Respawn Entertainment ranking.
+    </div>
+
+</section>
+
+</main>
+
+<footer id="footer">
+
+    <p class="footer-title" data-i18n="footer.modules">
+        APEX//ANALYZER MODULES
+    </p>
+
+    <nav class="footer-nav">
+
+        <a href="index.html" data-i18n="footer.tracker">Player Tracker</a>
+
+        <a href="weapons.html" data-i18n="footer.weapons">Weapon Database</a>
+
+        <a href="analyze.html" data-i18n="footer.comparison">Weapon Comparison</a>
+
+        <a href="tierlist.html" data-i18n="footer.tierlist">Weapon Tier List</a>
+
+    </nav>
+
+    <p class="footer-copy">
+        © 2026 Apex//Analyzer. All Rights Reserved.
+    </p>
+
+    <p class="footer-copy" data-i18n="footer.thesis">
+        Full-Stack Web Application developed as a Bachelor's Thesis Project
+    </p>
+
+    <p class="footer-copy" data-i18n="footer.uni">
+        Gábor Dénes University
+    </p>
+
+    <br>
+
+    <p class="footer-copy" data-i18n="footer.dev">
+        Developed by Tibor Jenei
+    </p>
+
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/tierlist.js"></script>
+
+</body>
+</html>

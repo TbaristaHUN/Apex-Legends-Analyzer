@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALGS Pro Meta Radar &amp; Loadout Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&amp;family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;family=Orbitron:wght@400..900&amp;family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 1.5rem;
+            max-width: 1160px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .meta-grid .card {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box;
+            text-align: left;
+        }
+        .algs-live-bar {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        @media (max-width: 900px) {
+            .meta-grid { grid-template-columns: 1fr; }
+        }
+        .synergy-score-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 107, 0, 0.08);
+            border: 1px solid #ff6b00;
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin: 1rem 0;
+        }
+        .synergy-score-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ff6b00;
+        }
+        .range-bars { display: flex; flex-direction: column; gap: 0.65rem; margin: 1rem 0; }
+        .range-row { display: grid; grid-template-columns: 95px 1fr 45px; align-items: center; gap: 0.75rem; font-size: 0.85rem; color: #e2e8f0; }
+        .range-track { height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+        .range-fill { height: 100%; background: #ff6b00; transition: width 0.35s ease; }
+        .insight-item { padding: 0.55rem 0.75rem; border-radius: 4px; font-size: 0.85rem; margin-bottom: 0.45rem; }
+        .insight-good { background: rgba(46, 204, 113, 0.12); border-left: 3px solid #2ecc71; color: #a7f3d0; }
+        .insight-warn { background: rgba(239, 68, 68, 0.12); border-left: 3px solid #ef4444; color: #fecaca; }
+        .preset-card, .comp-card, .map-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 107, 0, 0.3);
+            border-radius: 6px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 0.75rem;
+        }
+        .preset-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; gap: 0.5rem; }
+        .meta-tag { font-size: 0.7rem; padding: 0.2rem 0.5rem; border: 1px solid #ff6b00; color: #ff6b00; border-radius: 4px; white-space: nowrap; }
+        .legend-pills { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0.5rem 0; }
+        .legend-pill { background: rgba(255, 107, 0, 0.18); border: 1px solid rgba(255, 107, 0, 0.4); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; color: #fff; }
+        .map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.5rem; width: 100%; }
+    </style>
+</head>
+<body>
+    <header id="main-header">
+        <div id="header-content">
+            <a href="index.html" id="logo">Apex//Analyzer</a>
+            <h2 id="main-title" data-i18n="meta.subtitle">ALGS Pro Meta Radar &amp; Loadout Builder</h2>
+        </div>
+        <div>
+            <nav>
+                <ul>
+                    <li><a href="analyze.html" data-i18n="nav.dashboard_short">Dashboard</a></li>
+                    <li><a href="index.html" data-i18n="nav.main">Main Page</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="dashboard-section">
+            <div class="meta-grid">
+
+                <div class="card algs-live-bar">
+                    <div>
+                        <h3 style="margin: 0;" data-i18n="meta.radar_title">ALGS COMPETITIVE RADAR &amp; LIVE MAP ROTATION</h3>
+                        <p style="color: #94a3b8; font-size: 0.85rem; margin: 0.25rem 0 0;" data-i18n="meta.radar_sub">Live server rotation data &amp; competitive tournament meta</p>
+                    </div>
+                    <a href="https://www.twitch.tv/playapex" target="_blank" rel="noopener" class="supplybin-button" style="width: auto; margin: 0; text-decoration: none; padding: 0.65rem 1.25rem;" data-i18n="meta.stream_btn">
+                        Watch Official ALGS Stream ↗
+                    </a>
+                    <div id="live-map-container" class="map-grid"></div>
+                </div>
+
+                <div class="card">
+                    <h3 data-i18n="meta.builder_title">Loadout Synergy Builder</h3>
+
+                    <div class="input-group">
+                        <label for="loadout-weapon-1" data-i18n="meta.primary_lbl">Primary Weapon:</label>
+                        <select id="loadout-weapon-1"></select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="loadout-weapon-2" data-i18n="meta.secondary_lbl">Secondary Weapon:</label>
+                        <select id="loadout-weapon-2"></select>
+                    </div>
+
+                    <button class="supplybin-button" id="analyze-synergy-btn" data-i18n="meta.analyze_btn">Analyze Loadout Synergy</button>
+
+                    <div id="synergy-output" style="display: none;">
+                        <div class="synergy-score-box">
+                            <div>
+                                <div style="font-size: 0.75rem; color: #94a3b8;" data-i18n="meta.synergy_rating">SYNERGY RATING</div>
+                                <strong id="synergy-verdict" style="color: #fff; font-size: 1.05rem;">-</strong>
+                                <div id="synergy-avg-dps" style="font-size: 0.8rem; color: #94a3b8; margin-top: 0.2rem;"></div>
+                            </div>
+                            <div class="synergy-score-num" id="synergy-score-val">0%</div>
+                        </div>
+
+                        <div class="range-bars">
+                            <div class="range-row">
+                                <span data-i18n="meta.close_range">Close Range</span>
+                                <div class="range-track"><div class="range-fill" id="bar-close" style="width: 0%"></div></div>
+                                <span id="val-close">0%</span>
+                            </div>
+                            <div class="range-row">
+                                <span data-i18n="meta.mid_range">Mid Range</span>
+                                <div class="range-track"><div class="range-fill" id="bar-mid" style="width: 0%"></div></div>
+                                <span id="val-mid">0%</span>
+                            </div>
+                            <div class="range-row">
+                                <span data-i18n="meta.long_range">Long Range</span>
+                                <div class="range-track"><div class="range-fill" id="bar-long" style="width: 0%"></div></div>
+                                <span id="val-long">0%</span>
+                            </div>
+                        </div>
+
+                        <div id="synergy-insights"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 data-i18n="meta.pro_loadouts">ALGS Pro Meta Loadouts</h3>
+                    <div id="pro-loadouts-list"></div>
+
+                    <h3 style="margin-top: 1.5rem;" data-i18n="meta.pro_comps">Top ALGS Legend Comps</h3>
+                    <div id="pro-comps-list"></div>
+                </div>
+
+                <!-- Magyarázó panel: Adatforrások & Szinergia módszertan -->
+                <div class="calculator-info-panel" style="grid-column: 1 / -1; width: 100%; box-sizing: border-box;">
+                    <h4 data-i18n="meta.method_title">DATA SOURCES &amp; SYNERGY METHODOLOGY</h4>
+                    <p data-i18n="meta.method_body">
+                        Live Map Rotation is fetched in real time from the Mozambique API. The Loadout Synergy Model is calculated by our backend heuristic engine combining weapon base Meta Scores, theoretical body DPS, weapon-class role coverage (Close / Mid / Long range), and ammo pool diversity.
+                    </p>
+
+                    <div class="calculator-formula">
+                        Synergy Score = Avg(Weapon Meta Scores) + Role Coverage Bonus − Class/Ammo Overlap Penalty
+                    </div>
+
+                    <p class="calculator-limitations" data-i18n="meta.method_note">
+                        Transparency note: Synergy percentages represent an analytical rule-based model rather than official Respawn telemetry. ALGS Pro Meta presets and Legend compositions reflect curated competitive split benchmarks.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <p class="footer-title" data-i18n="footer.modules">APEX//ANALYZER MODULES</p>
+        <nav class="footer-nav">
+            <a href="index.html" data-i18n="footer.tracker">Player Tracker</a>
+            <a href="weapons.html" data-i18n="footer.weapons">Weapon Database</a>
+            <a href="analyze.html" data-i18n="nav.dashboard_short">Dashboard</a>
+            <a href="tierlist.html" data-i18n="footer.tierlist">Weapon Tier List</a>
+            <a href="meta.html" data-i18n="nav.meta">Pro Meta Radar</a>
+        </nav>
+        <p class="footer-copy" data-i18n="footer.dev">© 2026 Apex//Analyzer. Developed by Tibor Jenei</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/metaRadar.js"></script>
+</body>
+</html>
