@@ -7,6 +7,10 @@ function trHome(key, fallback) {
     return typeof window.t === "function" ? window.t(key) : fallback;
 }
 
+function getHomeLang() {
+    return typeof window.getCurrentLang === "function" ? window.getCurrentLang() : "en";
+}
+
 function renderFeaturedWeaponCard(weapon) {
     const container = document.getElementById("featured-weapon-content");
     if (!container || !weapon) return;
@@ -150,6 +154,44 @@ function renderSeasonLaunchCard() {
     `;
 }
 
+function getMapLoadoutAdvice(mapName, lang) {
+    const normalized = String(mapName || "").toLowerCase();
+
+    if (normalized.includes("storm point") || normalized.includes("broken moon")) {
+        return {
+            combo: "30-30 Repeater + Volt SMG",
+            reason: lang === "hu"
+                ? "Nyílt terepekhez erős távolsági nyomás és stabil közelharci fedezet."
+                : "High mid-to-long range poke for open sightlines + reliable close-range backup."
+        };
+    }
+
+    if (normalized.includes("e-district") || normalized.includes("kings canyon")) {
+        return {
+            combo: "Nemesis Burst AR + Peacekeeper",
+            reason: lang === "hu"
+                ? "Sűrű épületekhez és gyors közelharcokhoz optimalizált burst kombó."
+                : "Fast CQC burst combo built for tight buildings and rapid third-parties."
+        };
+    }
+
+    if (normalized.includes("world") || normalized.includes("olympus")) {
+        return {
+            combo: "VK-47 Flatline + R-99 SMG",
+            reason: lang === "hu"
+                ? "Kiegyensúlyozott közép- és közelharci meta minden zónához."
+                : "Versatile mid-range beam paired with rapid close-quarters TTK."
+        };
+    }
+
+    return {
+        combo: "R-301 Carbine + C.A.R. SMG",
+        reason: lang === "hu"
+            ? "Univerzális, megbízható párosítás bármilyen rotációhoz."
+            : "All-round adaptable loadout for dynamic zone rotations."
+    };
+}
+
 let mapTimerInterval = null;
 
 function renderMapRotationCard(data) {
@@ -158,6 +200,7 @@ function renderMapRotationCard(data) {
 
     const br = data.battle_royale;
     const ranked = data.ranked;
+    const lang = getHomeLang();
 
     let brSecs = br.current.remainingSecs || 0;
     if (!brSecs && br.current.remainingTimer) {
@@ -173,6 +216,12 @@ function renderMapRotationCard(data) {
         else if (parts.length === 2) rankedSecs = parts[0] * 60 + parts[1];
     }
 
+    const advice = getMapLoadoutAdvice(ranked.current.map || br.current.map, lang);
+    const advisorTitle = lang === "hu"
+        ? `🎯 PÁLYA-ALAPÚ LOADOUT (${ranked.current.map})`
+        : `🎯 MAP LOADOUT ADVISOR (${ranked.current.map})`;
+    const advisorBtn = lang === "hu" ? "Tesztelés a Builderben →" : "Test in Loadout Builder →";
+
     mapContainer.innerHTML = `
         <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 8px; margin-bottom: 8px;">
             <span style="font-size: 0.7rem; color: #ffbc0d; letter-spacing: 1px;">PUB / BATTLE ROYALE</span>
@@ -182,13 +231,27 @@ function renderMapRotationCard(data) {
             </p>
             <small style="opacity: 0.6; font-size: 0.7rem;">${trHome("home.next", "NEXT:")} ${br.next ? br.next.map : "Unknown"}</small>
         </div>
-        <div>
+        <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 8px; margin-bottom: 8px;">
             <span style="font-size: 0.7rem; color: #ffbc0d; letter-spacing: 1px;">${trHome("home.ranked_rot", "RANKED ROTATION")}</span>
             <h4 style="color: #fff; font-size: 1.1rem; margin: 2px 0;">${ranked.current.map}</h4>
             <p style="font-size: 0.85rem; margin: 2px 0;">
                 ${trHome("home.remaining", "Remaining:")} <strong id="ranked-live-timer" style="color: #da291c; font-family: 'Orbitron', sans-serif;">${ranked.current.remainingTimer || "--:--"}</strong>
             </p>
             <small style="opacity: 0.6; font-size: 0.7rem;">${trHome("home.next", "NEXT:")} ${ranked.next ? ranked.next.map : "Unknown"}</small>
+        </div>
+        <div style="background: rgba(255, 107, 0, 0.08); border: 1px solid rgba(255, 107, 0, 0.35); border-radius: 6px; padding: 0.55rem 0.65rem; text-align: left;">
+            <div style="font-size: 0.66rem; color: #ff6b00; font-weight: 700; letter-spacing: 0.5px;">
+                ${escapeNewsHtml(advisorTitle)}
+            </div>
+            <div style="font-size: 0.84rem; font-weight: 700; color: #fff; margin: 0.2rem 0;">
+                ${escapeNewsHtml(advice.combo)}
+            </div>
+            <div style="font-size: 0.71rem; color: #cbd5e1; line-height: 1.35; margin-bottom: 0.4rem;">
+                ${escapeNewsHtml(advice.reason)}
+            </div>
+            <a href="meta.html" style="font-size: 0.7rem; color: #ffbc0d; font-weight: 700; text-decoration: none;">
+                ${escapeNewsHtml(advisorBtn)}
+            </a>
         </div>
     `;
 

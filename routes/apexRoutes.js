@@ -209,6 +209,43 @@ function createApexRouter({ axios, apiKey }) {
         }
     });
 
+    router.get("/twitch/stats", async (req, res) => {
+        const player = String(req.query.player || "").trim();
+        const platform = String(req.query.platform || "PC").trim().toUpperCase();
+
+        if (!player) {
+            return res.type("text/plain").send("Használat: !rank <játékosnév> | Apex//Analyzer");
+        }
+
+        try {
+            const response = await axios.get(
+                "https://api.apexlegendsstatus.com/bridge",
+                {
+                    params: { auth: apiKey, player, platform },
+                    timeout: 6000
+                }
+            );
+
+            const data = response.data;
+            if (!data?.global?.name) {
+                return res.type("text/plain").send(`Nem található játékos: ${player} (${platform})`);
+            }
+
+            const name = data.global.name;
+            const rankName = data.global.rank?.rankName || "Unranked";
+            const rankDiv = data.global.rank?.rankDiv || "";
+            const rp = Number(data.global.rank?.rankScore || 0).toLocaleString();
+            const legend = data.legends?.selected?.LegendName || "Unknown";
+            const host = req.get("host");
+            const proto = req.headers["x-forwarded-proto"] || req.protocol;
+
+            const message = `🎮 ${name} [${platform}] | Rank: ${rankName} ${rankDiv} (${rp} RP) | Main: ${legend} | Live Stats: ${proto}://${host}/analyze.html?player=${encodeURIComponent(name)}`;
+            return res.type("text/plain").send(message);
+        } catch (error) {
+            return res.type("text/plain").send("Az Apex API jelenleg nem elérhető, próbáld újra kicsit később.");
+        }
+    });
+
     return router;
 }
 
