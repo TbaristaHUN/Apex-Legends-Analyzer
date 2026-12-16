@@ -28,7 +28,7 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname)));
 
-app.use("/api", createApexRouter({ axios, apiKey }));
+app.use("/api", createApexRouter({ axios, apiKey, pool }));
 app.use("/api", createInfoRouter({ axios, apiKey }));
 app.use(
     "/api",

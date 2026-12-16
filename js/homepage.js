@@ -1,4 +1,9 @@
-const BASE_URL = window.ApexAnalyzer.baseUrl;
+const BASE_URL = (
+    window.ApexAnalyzer?.baseUrl ||
+    (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+        ? "http://localhost:3000"
+        : "https://apex-legends-analyzer-1.onrender.com")
+);
 
 let cachedFeaturedWeapon = null;
 let cachedMapData = null;
@@ -432,9 +437,65 @@ async function loadLiveBannerData() {
     }
 }
 
+async function loadRecentCommunityScans() {
+    const chipsHtml = players.map(p => `
+            <button type="button"
+               onclick="if(typeof loadPinnedPlayer === 'function'){ loadPinnedPlayer('${escapeNewsHtml(p.player_name)}'); window.scrollTo({top: 0, behavior: 'smooth'}); }"
+               style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.32rem 0.65rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 99px; color: #f8fafc; cursor: pointer; font-size: 0.75rem; font-family: inherit; transition: border-color 0.2s;">
+                <span style="color: #ff6b00; font-weight: 700;">[${escapeNewsHtml(p.platform)}]</span>
+                <strong>${escapeNewsHtml(p.player_name)}</strong>
+                <span style="color: #facc15; font-size: 0.7rem;">• ${escapeNewsHtml(p.rank_display)}</span>
+                <span style="color: #94a3b8; font-size: 0.68rem;">(${escapeNewsHtml(p.active_legend)})</span>
+            </button>
+        `).join("");
+
+    try {
+        const res = await fetch(`${BASE_URL}/api/recent-players`);
+        if (!res.ok) return;
+        const players = await res.json();
+        if (!Array.isArray(players) || players.length === 0) return;
+
+        let bar = document.getElementById("recent-community-bar");
+        if (!bar) {
+            bar = document.createElement("div");
+            bar.id = "recent-community-bar";
+            bar.style.cssText =
+                "max-width: 1180px; margin: 1.2rem auto 0; padding: 0.75rem 1rem; background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(255, 107, 0, 0.35); border-radius: 8px; backdrop-filter: blur(8px);";
+            heroSection.insertAdjacentElement("afterend", bar);
+        }
+
+        const lang = getHomeLang();
+        const titleText = lang === "hu"
+            ? "🌐 KÖZÖSSÉGI TELEMETRIA — LEGUTÓBB ELEMZETT JÁTÉKOSOK:"
+            : "🌐 COMMUNITY TELEMETRY — RECENTLY ANALYZED PLAYERS:";
+
+        const chipsHtml = players.map(p => `
+            <a href="analyze.html?player=${encodeURIComponent(p.player_name)}"
+               style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.32rem 0.65rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 99px; color: #f8fafc; text-decoration: none; font-size: 0.75rem; transition: border-color 0.2s;">
+                <span style="color: #ff6b00; font-weight: 700;">[${escapeNewsHtml(p.platform)}]</span>
+                <strong>${escapeNewsHtml(p.player_name)}</strong>
+                <span style="color: #facc15; font-size: 0.7rem;">• ${escapeNewsHtml(p.rank_display)}</span>
+                <span style="color: #94a3b8; font-size: 0.68rem;">(${escapeNewsHtml(p.active_legend)})</span>
+            </a>
+        `).join("");
+
+        bar.innerHTML = `
+            <div style="font-size: 0.68rem; color: #ff6b00; font-weight: 700; letter-spacing: 0.6px; margin-bottom: 0.5rem;">
+                ${titleText}
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+                ${chipsHtml}
+            </div>
+        `;
+    } catch (err) {
+        console.warn("Community bar unavailable:", err);
+    }
+}
+
 window.addEventListener("languageChanged", () => {
     if (cachedFeaturedWeapon) renderFeaturedWeaponCard(cachedFeaturedWeapon);
     if (cachedMapData) renderMapRotationCard(cachedMapData);
+    loadRecentCommunityScans();
 });
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -442,4 +503,5 @@ document.addEventListener("DOMContentLoaded", () => {
     fetchMapRotation();
     loadFeaturedWeapon();
     loadLiveBannerData();
+    loadRecentCommunityScans();
 });
