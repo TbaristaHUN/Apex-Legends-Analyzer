@@ -1,4 +1,11 @@
-const SESSION_API_BASE = (typeof API_BASE_URL !== "undefined" ? API_BASE_URL : "") + "/api";
+const SESSION_API_BASE = (
+  typeof API_BASE_URL !== "undefined"
+    ? API_BASE_URL
+    : window.ApexAnalyzer?.baseUrl ||
+      (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+        ? "http://localhost:3000"
+        : "https://apex-legends-analyzer-1.onrender.com")
+) + "/api";
 
 class LiveSessionTracker {
   constructor() {
@@ -13,6 +20,16 @@ class LiveSessionTracker {
     this.ensureChartLibrary();
     this.bindEvents();
     this.restoreFromStorage();
+
+    window.addEventListener("languageChanged", () => {
+      if (this.session) {
+        this.renderCoachPanel();
+      }
+    });
+  }
+
+  getLang() {
+    return typeof window.getCurrentLang === "function" ? window.getCurrentLang() : "en";
   }
 
   ensureChartLibrary() {
@@ -166,6 +183,7 @@ class LiveSessionTracker {
         this.renderTotals(this.session);
         this.recordedMatches.push(data.latestMatch);
         this.prependMatchCard(data.latestMatch, this.session.matches_played);
+        this.renderCoachPanel();
         this.renderSessionChart();
       } else if (isManual && this.timerText) {
         this.timerText.textContent = "NO NEW MATCH DATA YET";
@@ -188,6 +206,7 @@ class LiveSessionTracker {
 
       if (this.recordedMatches.length === 0) {
         this.matchList.innerHTML = `<p class="session-empty">No matches recorded yet. Play a match and click SYNC NOW or wait for auto-sync.</p>`;
+        this.renderCoachPanel();
         this.renderSessionChart();
         return;
       }
@@ -195,10 +214,129 @@ class LiveSessionTracker {
       this.recordedMatches.forEach((match, index) => {
         this.prependMatchCard(match, index + 1);
       });
+      this.renderCoachPanel();
       this.renderSessionChart();
     } catch (err) {
       console.error("History betöltési hiba:", err);
     }
+  }
+
+  renderCoachPanel() {
+    if (!this.activePanel) return;
+
+    let coachEl = document.getElementById("session-coach-panel");
+    if (!coachEl) {
+      coachEl = document.createElement("div");
+      coachEl.id = "session-coach-panel";
+      coachEl.style.cssText =
+        "margin: 0.9rem 0; padding: 0.85rem 1rem; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(0, 255, 157, 0.28); border-left: 4px solid #00ff9d; border-radius: 6px;";
+      const chartWrapper = document.getElementById("session-chart-wrapper");
+      if (chartWrapper) {
+        this.activePanel.insertBefore(coachEl, chartWrapper);
+      } else {
+        this.activePanel.insertBefore(coachEl, this.matchList);
+      }
+    }
+
+    const lang = this.getLang();
+    const count = this.recordedMatches.length;
+
+    if (count === 0) {
+      coachEl.innerHTML = `
+        <div style="font-size: 0.7rem; color: #00ff9d; font-weight: 700; letter-spacing: 0.6px; margin-bottom: 0.3rem;">
+          ${lang === "hu" ? "🎯 PERFORMANCE COACH & RANK-UP ELŐREJELZÉS" : "🎯 PERFORMANCE COACH & RANK-UP PREDICTOR"}
+        </div>
+        <div style="font-size: 0.78rem; color: #cbd5e1;">
+          ${lang === "hu"
+            ? "Játssz le legalább 1 meccset a szinkronizálás után, és automatikusan kiszámolom a meccsenkénti RP tempódat, a legjobb meccsrekordodat és a személyes edzői tippeket."
+            : "Record at least 1 match to unlock your live RP pace, session bests, and tailored coaching insights."}
+        </div>
+      `;
+      return;
+    }
+
+    const totalRp = this.recordedMatches.reduce((acc, m) => acc + Number(m.delta_rp || 0), 0);
+    const totalKills = this.recordedMatches.reduce((acc, m) => acc + Number(m.delta_kills || 0), 0);
+    const totalDmg = this.recordedMatches.reduce((acc, m) => acc + Number(m.delta_damage || 0), 0);
+
+    const avgRp = totalRp / count;
+    const avgKills = (totalKills / count).toFixed(1);
+    const avgDmg = Math.round(totalDmg / count);
+
+    const bestMatch = this.recordedMatches.reduce((best, m) =>
+      Number(m.delta_damage || 0) > Number(best.delta_damage || 0) ? m : best
+    , this.recordedMatches[0]);
+
+    // Tilt / Hot Streak ellenőrzés
+    const last3 = this.recordedMatches.slice(-3);
+    const isTiltRisk = last3.length === 3 && last3.every((m) => Number(m.delta_rp || 0) < 0);
+    const last2 = this.recordedMatches.slice(-2);
+    const isHotStreak = last2.length === 2 && last2.every((m) => Number(m.delta_rp || 0) > 0);
+
+    let insightText = "";
+    let borderColor = "#00ff9d";
+
+    if (isTiltRisk) {
+      borderColor = "#ff4d4d";
+      insightText = lang === "hu"
+        ? "⚠️ Tilt figyelmeztetés: 3 egymást követő mínuszos meccs. Tarts egy 5–10 perces szünetet vagy válts komfort-fegyverre, mielőtt tovább grindolsz."
+        : "⚠️ Tilt Alert: 3 negative RP matches in a row. Take a 5–10 minute reset or switch to a comfort loadout.";
+    } else if (isHotStreak) {
+      borderColor = "#00ff9d";
+      insightText = lang === "hu"
+        ? "🔥 Hot Streak! Sorozatban több pozitív RP-s meccsed van — jó a lendület, tartsd ezt a pozicionálást!"
+        : "🔥 Hot Streak! Multiple positive RP matches in a row — keep playing smart around the zone.";
+    } else if (avgDmg >= 600 && Number(avgKills) < 1.5) {
+      borderColor = "#facc15";
+      insightText = lang === "hu"
+        ? "💡 Fejlődési tipp: Erős a sebzésátlagod, de kevesebb a kill. Fókuszálj a knockok gyors befejezésére és a csapatfókuszra."
+        : "💡 Coaching Tip: Strong damage output, lower kill conversion. Focus on confirming knocks and coordinating team focus.";
+    } else {
+      borderColor = "#ff6b00";
+      insightText = lang === "hu"
+        ? "📈 Stabil session. Kövesd a meccsenkénti átlagot, és próbáld tartani a pozitív RP/meccs ütemet a következő divízióig."
+        : "📈 Steady session pace. Keep tracking your per-match averages to climb smoothly.";
+    }
+
+    coachEl.style.borderLeftColor = borderColor;
+
+    const etaText = avgRp > 0
+      ? (lang === "hu"
+          ? `~${Math.ceil(1000 / avgRp)} meccs (+1000 RP)`
+          : `~${Math.ceil(1000 / avgRp)} matches (+1000 RP)`)
+      : (lang === "hu" ? "Pozitív RP tempó szükséges" : "Needs positive RP pace");
+
+    coachEl.innerHTML = `
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.45rem;">
+        <span style="font-size: 0.7rem; color: #00ff9d; font-weight: 700; letter-spacing: 0.6px;">
+          ${lang === "hu" ? "🎯 PERFORMANCE COACH & RANK-UP ELŐREJELZÉS" : "🎯 PERFORMANCE COACH & RANK-UP PREDICTOR"}
+        </span>
+        <span style="font-size: 0.7rem; color: #facc15; font-weight: 700;">
+          ${lang === "hu" ? "Legjobb meccs:" : "Best Match:"} ${Number(bestMatch.delta_damage || 0).toLocaleString()} DMG / ${bestMatch.delta_kills || 0} K
+        </span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.5rem; margin-bottom: 0.55rem; font-size: 0.75rem;">
+        <div style="background: rgba(255,255,255,0.04); padding: 0.4rem 0.55rem; border-radius: 4px;">
+          <span style="color: #94a3b8; display: block; font-size: 0.65rem;">AVG RP / MATCH</span>
+          <strong style="color: ${avgRp >= 0 ? "#2ecc71" : "#ff4d4d"};">${avgRp >= 0 ? "+" : ""}${avgRp.toFixed(0)} RP</strong>
+        </div>
+        <div style="background: rgba(255,255,255,0.04); padding: 0.4rem 0.55rem; border-radius: 4px;">
+          <span style="color: #94a3b8; display: block; font-size: 0.65rem;">AVG DMG / MATCH</span>
+          <strong style="color: #f8fafc;">${avgDmg.toLocaleString()}</strong>
+        </div>
+        <div style="background: rgba(255,255,255,0.04); padding: 0.4rem 0.55rem; border-radius: 4px;">
+          <span style="color: #94a3b8; display: block; font-size: 0.65rem;">AVG KILLS / MATCH</span>
+          <strong style="color: #f8fafc;">${avgKills}</strong>
+        </div>
+        <div style="background: rgba(255,255,255,0.04); padding: 0.4rem 0.55rem; border-radius: 4px;">
+          <span style="color: #94a3b8; display: block; font-size: 0.65rem;">DIV. CLIMB ETA</span>
+          <strong style="color: #ffbc0d;">${etaText}</strong>
+        </div>
+      </div>
+      <div style="font-size: 0.78rem; color: #e2e8f0; line-height: 1.4;">
+        ${insightText}
+      </div>
+    `;
   }
 
   renderSessionChart() {
@@ -224,7 +362,6 @@ class LiveSessionTracker {
     const canvas = document.getElementById("session-progress-chart");
     if (!canvas) return;
 
-    // Kumulatív RP és Kill görbe építése a kiindulási ponttól (Start = 0)
     const labels = ["Start"];
     const cumulativeRp = [0];
     const cumulativeKills = [0];
@@ -309,6 +446,8 @@ class LiveSessionTracker {
         this.chartInstance.destroy();
         this.chartInstance = null;
       }
+      const coachEl = document.getElementById("session-coach-panel");
+      if (coachEl) coachEl.remove();
       this.clearStorage();
       this.switchToIdleUI();
     }
