@@ -889,10 +889,17 @@
 .session-empty { color: #94a3b8; font-size: 0.85rem; text-align: center; padding: 0.75rem 0; }
 
 @media (max-width: 768px) {
+  .player-card,
+  .weapon-comparison-card,
+  .dps-calculator-card {
+    min-height: auto !important;
+    padding: 20px !important;
+  }
+
   #session-active-panel,
   #session-idle-panel,
   .session-tracker-card,
-  .session-container {
+  .apex-session-card {
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
@@ -900,8 +907,7 @@
     padding: 0.9rem !important;
   }
 
-  .session-header,
-  .session-tracker-header {
+  .session-header {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -909,10 +915,8 @@
     gap: 0.65rem !important;
   }
 
-  .session-header h2,
-  .session-header h3,
-  .session-tracker-header h2 {
-    font-size: 1.25rem !important;
+  .session-title {
+    font-size: 1.15rem !important;
     line-height: 1.25 !important;
     width: 100% !important;
     margin: 0 !important;
@@ -925,9 +929,7 @@
     white-space: nowrap;
   }
 
-  .session-kpi-grid,
-  .session-stats-grid,
-  .session-metrics {
+  .session-kpis {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 0.6rem !important;
@@ -935,17 +937,14 @@
     box-sizing: border-box !important;
   }
 
-  .session-kpi-card,
-  .session-stat-box {
+  .session-kpi-box {
     min-width: 0 !important;
     width: 100% !important;
     padding: 0.65rem 0.5rem !important;
     box-sizing: border-box !important;
   }
 
-  .session-controls,
-  .session-actions-bar,
-  .session-toolbar {
+  .session-controls {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
@@ -954,20 +953,32 @@
     text-align: center !important;
   }
 
+  .session-btn-group {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.5rem !important;
+    width: 100% !important;
+  }
+
   #session-sync-timer {
     font-size: 0.78rem !important;
     text-align: center !important;
-    margin-bottom: 0.15rem !important;
   }
 
-  .session-controls button,
-  .session-actions button,
+  .session-btn-group button,
   #sync-session-btn,
   #end-session-btn {
     width: 100% !important;
-    padding: 0.65rem 0.75rem !important;
-    font-size: 0.78rem !important;
+    margin-left: 0 !important;
+    padding: 0.65rem 0.5rem !important;
+    font-size: 0.75rem !important;
     box-sizing: border-box !important;
+  }
+
+  #session-coach-panel > div:nth-child(2) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.5rem !important;
   }
 
   #session-coach-panel,
