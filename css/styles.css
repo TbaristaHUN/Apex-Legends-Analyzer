@@ -277,4 +277,19 @@ header ul {
   .footer-copy {
     font-size: 0.72rem;
   }
+
+  .card,
+  [class*="featured"],
+  [id*="featured"] {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  [class*="featured"] p,
+  [class*="featured"] div,
+  .card p {
+    margin-top: 6px !important;
+    margin-bottom: 6px !important;
+  }
 }
