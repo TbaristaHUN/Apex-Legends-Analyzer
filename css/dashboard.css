@@ -9,7 +9,6 @@
             rgba(15, 15, 18, 0.76)
         ),
         url("../Images/Supply bin.jpg");
-
     background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -53,9 +52,9 @@
 .input-group {
     width: 100%;
     display: flex;
-    flex-direction: column; 
+    flex-direction: column;
     align-items: center;
-    margin-bottom: 15px; 
+    margin-bottom: 15px;
 }
 
 .input-group label {
@@ -63,7 +62,7 @@
     font-size: 0.8rem;
     color: #ffffff;
     text-transform: uppercase;
-    margin-bottom: 8px;  
+    margin-bottom: 8px;
     letter-spacing: 1px;
 }
 
@@ -75,10 +74,10 @@
     border-radius: 4px;
     font-family: 'Fira Sans', sans-serif;
     font-size: 0.95rem;
-    width: 100%;          
-    max-width: 260px; 
-    text-align: center;   
-    text-align-last: center; 
+    width: 100%;
+    max-width: 260px;
+    text-align: center;
+    text-align-last: center;
 }
 
 .analysis-panel {
@@ -139,12 +138,12 @@
     font-weight: 700;
 }
 
-.dps-color { 
-    color: #ff4d4d; 
+.dps-color {
+    color: #ff4d4d;
 }
 
-.mag-color { 
-    color: #00ffcc; 
+.mag-color {
+    color: #00ffcc;
 }
 
 .details-box {
@@ -193,7 +192,6 @@
     flex-wrap: wrap;
 }
 
-
 .flex-container .card {
     flex: 1;
     min-width: 300px;
@@ -211,8 +209,10 @@
 
 .player-name-title {
     color: #da291c;
-    margin-bottom: 8px;
+    font-family: 'Orbitron', sans-serif;
     font-size: 1.1rem;
+    margin-bottom: 8px;
+    text-align: center;
 }
 
 .stat-text {
@@ -238,13 +238,13 @@
 }
 
 .stats-icon {
-    width: 50px;
-    height: 50px;
+    width: 45px;
+    height: 45px;
     object-fit: contain;
 }
 
 .legend-icon {
-    display: none; 
+    display: none;
     border-radius: 4px;
     background: rgba(255, 255, 255, 0.05);
     padding: 2px;
@@ -479,11 +479,15 @@
 }
 
 .calculator-info-panel {
-    margin-top: 18px;
+    grid-column: 1 / -1;
+    max-width: 900px;
+    width: 100%;
+    margin: 30px auto 0;
     padding: 14px;
     background: rgba(0, 0, 0, 0.24);
     border: 1px solid rgba(255, 188, 13, 0.14);
     border-radius: 8px;
+    box-sizing: border-box;
 }
 
 .calculator-info-panel h4 {
@@ -520,8 +524,7 @@
 
 .dashboard-grid {
     display: grid;
-    grid-template-columns:
-        repeat(3, minmax(320px, 1fr));
+    grid-template-columns: repeat(3, minmax(320px, 1fr));
     gap: 28px;
     width: min(94%, 1250px);
     margin: 50px auto;
@@ -553,48 +556,19 @@
     padding: 12px;
     border: 1px solid #ff7a18;
     border-radius: 6px;
-    background: rgba(255,255,255,.03);
+    background: rgba(255, 255, 255, 0.03);
     color: #f5f5f7;
-    font-family: "Orbitron", sans-serif;
-    font-size: .8rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
     text-transform: uppercase;
     cursor: pointer;
-    transition: all .25s ease;
+    transition: all 0.25s ease;
 }
 
 .supplybin-button:hover {
     background: #ff7a18;
     color: #111;
     transform: translateY(-2px);
-}
-
-.calculator-info-panel {
-    grid-column: 1 / -1;
-    max-width: 900px;
-    margin: 30px auto 0;
-    width: 100%;
-}
-
-.player-name-title {
-    color: #da291c;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1.1rem;
-    margin-bottom: 8px;
-    text-align: center;
-}
-
-
-.icons-container {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 10px;
-}
-
-
-.stats-icon {
-    width: 45px;
-    height: 45px;
 }
 
 .player-stats-display {
@@ -620,615 +594,391 @@
 }
 
 .apex-session-card {
-  max-width: 1120px;
-  margin: 1.5rem auto;
-  background: rgba(14, 16, 20, 0.92);
-  border: 1px solid #ff6b00;
-  border-radius: 6px;
-  padding: 1.5rem;
-  color: #e2e8f0;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    max-width: 1120px;
+    margin: 1.5rem auto;
+    background: rgba(14, 16, 20, 0.92);
+    border: 1px solid #ff6b00;
+    border-radius: 6px;
+    padding: 1.5rem;
+    color: #e2e8f0;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    box-sizing: border-box;
 }
-
-.session-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  border-bottom: 1px solid rgba(255, 107, 0, 0.25);
-  padding-bottom: 0.9rem;
-  margin-bottom: 1.1rem;
-  gap: 1rem;
-}
-
-.session-title {
-  margin: 0;
-  font-size: 1.1rem;
-  letter-spacing: 1.5px;
-  color: #ffffff;
-}
-
-.session-subtitle {
-  margin: 0.3rem 0 0;
-  font-size: 0.8rem;
-  color: #94a3b8;
-}
-
-.session-badge {
-  padding: 0.3rem 0.75rem;
-  border: 1px solid #475569;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  letter-spacing: 1px;
-  color: #94a3b8;
-  white-space: nowrap;
-}
-
-.session-badge.is-live {
-  border-color: #2ecc71;
-  color: #2ecc71;
-  background: rgba(46, 204, 113, 0.1);
-}
-
-.session-idle {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  font-size: 0.9rem;
-}
-
-.apex-outline-btn {
-  background: transparent;
-  color: #ffffff;
-  border: 1px solid #ff6b00;
-  padding: 0.6rem 1.3rem;
-  border-radius: 4px;
-  font-size: 0.8rem;
-  letter-spacing: 1.2px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.apex-outline-btn:hover:not(:disabled) {
-  background: rgba(255, 107, 0, 0.18);
-}
-
-.apex-outline-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.apex-danger-btn {
-  border-color: #ef4444;
-  color: #f87171;
-  margin-left: 0.5rem;
-}
-
-.apex-danger-btn:hover:not(:disabled) {
-  background: rgba(239, 68, 68, 0.18);
-}
-
-.session-kpis {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.85rem;
-  margin-bottom: 1rem;
-}
-
-.session-kpi-box {
-  background: rgba(24, 27, 34, 0.85);
-  border: 1px solid rgba(255, 107, 0, 0.3);
-  border-radius: 4px;
-  padding: 0.8rem;
-  text-align: center;
-}
-
-.session-kpi-box span {
-  display: block;
-  font-size: 0.72rem;
-  letter-spacing: 1px;
-  color: #94a3b8;
-  margin-bottom: 0.25rem;
-}
-
-.session-kpi-box strong {
-  font-size: 1.4rem;
-  color: #ff6b00;
-}
-
-.session-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-  font-size: 0.8rem;
-  letter-spacing: 1px;
-  color: #94a3b8;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.session-match-row {
-  display: grid;
-  grid-template-columns: 95px 1fr 90px 100px 90px 65px;
-  align-items: center;
-  padding: 0.65rem 0.9rem;
-  background: rgba(24, 27, 34, 0.75);
-  border-left: 3px solid #ff6b00;
-  border-radius: 4px;
-  margin-bottom: 0.5rem;
-  font-size: 0.85rem;
-}
-
-.match-num { color: #ff6b00; font-weight: 700; }
-.rp-positive { color: #2ecc71; font-weight: 700; }
-.rp-negative { color: #ef4444; font-weight: 700; }
-.session-empty { color: #94a3b8; font-size: 0.85rem; text-align: center; padding: 1rem 0; }
 
 .session-tracker-card {
-  grid-column: 1 / -1 !important;
-  flex-basis: 100% !important;
-  max-width: 100% !important;
-  width: 100% !important;
-  box-sizing: border-box;
+    grid-column: 1 / -1 !important;
+    flex-basis: 100% !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box;
 }
 
 .session-tracker-card p {
-  color: #cbd5e1;
-  margin: 0;
+    color: #cbd5e1;
+    margin: 0;
 }
 
 .session-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 1rem;
-  gap: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid rgba(255, 107, 0, 0.25);
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.1rem;
+    gap: 1rem;
+}
+
+.session-title {
+    margin: 0;
+    font-size: 1.1rem;
+    letter-spacing: 1.5px;
+    color: #ffffff;
 }
 
 .session-subtitle {
-  font-size: 0.8rem;
-  color: #94a3b8;
-  margin-top: 0.25rem;
+    margin: 0.3rem 0 0;
+    font-size: 0.8rem;
+    color: #94a3b8;
 }
 
 .session-badge {
-  padding: 0.25rem 0.7rem;
-  border: 1px solid #475569;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  color: #94a3b8;
-  white-space: nowrap;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid #475569;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    white-space: nowrap;
 }
 
 .session-badge.is-live {
-  border-color: #2ecc71;
-  color: #2ecc71;
-  background: rgba(46, 204, 113, 0.12);
+    border-color: #2ecc71;
+    color: #2ecc71;
+    background: rgba(46, 204, 113, 0.12);
 }
 
 .session-idle {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
 }
 
 .session-idle .supplybin-button,
 .session-btn-group .supplybin-button {
-  width: auto;
-  margin: 0;
-  padding: 0.6rem 1.2rem;
+    width: auto;
+    margin: 0;
+    padding: 0.6rem 1.2rem;
+}
+
+.apex-outline-btn {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #ff6b00;
+    padding: 0.6rem 1.3rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.apex-outline-btn:hover:not(:disabled) {
+    background: rgba(255, 107, 0, 0.18);
+}
+
+.apex-outline-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.apex-danger-btn {
+    border-color: #ef4444;
+    color: #f87171;
+    margin-left: 0.5rem;
+}
+
+.apex-danger-btn:hover:not(:disabled) {
+    background: rgba(239, 68, 68, 0.18);
 }
 
 .session-kpis {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.85rem;
-  margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.85rem;
+    margin-bottom: 1rem;
 }
 
 .session-kpi-box {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 107, 0, 0.3);
-  border-radius: 4px;
-  padding: 0.75rem;
-  text-align: center;
+    background: rgba(24, 27, 34, 0.85);
+    border: 1px solid rgba(255, 107, 0, 0.3);
+    border-radius: 4px;
+    padding: 0.8rem;
+    text-align: center;
 }
 
 .session-kpi-box span {
-  display: block;
-  font-size: 0.75rem;
-  color: #94a3b8;
-  text-transform: uppercase;
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
 }
 
 .session-kpi-box strong {
-  font-size: 1.4rem;
-  color: #ff6b00;
+    font-size: 1.4rem;
+    color: #ff6b00;
 }
 
 .session-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-  font-size: 0.85rem;
-  color: #94a3b8;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    flex-wrap: wrap;
+    gap: 0.75rem;
 }
 
 .session-btn-group {
-  display: flex;
-  gap: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
 }
 
 .session-end-btn {
-  border-color: #ef4444 !important;
-  color: #f87171 !important;
+    border-color: #ef4444 !important;
+    color: #f87171 !important;
 }
 
 .session-match-row {
-  display: grid;
-  grid-template-columns: 95px 1fr 90px 100px 90px 65px;
-  align-items: center;
-  padding: 0.6rem 0.85rem;
-  background: rgba(255, 255, 255, 0.04);
-  border-left: 3px solid #ff6b00;
-  border-radius: 4px;
-  margin-bottom: 0.5rem;
-  font-size: 0.85rem;
-}
-
-.match-num { color: #ff6b00; font-weight: 700; }
-.rp-positive { color: #2ecc71; font-weight: 700; }
-.rp-negative { color: #ef4444; font-weight: 700; }
-.session-empty { color: #94a3b8; font-size: 0.85rem; text-align: center; padding: 0.75rem 0; }
-
-session-match-row {
-  color: #e2e8f0;
+    display: grid;
+    grid-template-columns: 95px 1fr 90px 100px 90px 65px;
+    align-items: center;
+    padding: 0.65rem 0.9rem;
+    background: rgba(24, 27, 34, 0.75);
+    border-left: 3px solid #ff6b00;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    color: #e2e8f0;
 }
 
 .session-match-row .match-legend {
-  color: #ffffff;
-  font-weight: 600;
+    color: #ffffff;
+    font-weight: 600;
 }
 
 .session-match-row .match-stat {
-  color: #cbd5e1;
+    color: #cbd5e1;
 }
 
 .session-match-row .match-stat strong {
-  color: #ffffff;
+    color: #ffffff;
 }
 
 .session-match-row .match-time {
-  color: #94a3b8;
-  font-size: 0.78rem;
+    color: #94a3b8;
+    font-size: 0.78rem;
 }
 
+.match-num {
+    color: #ff6b00;
+    font-weight: 700;
+}
+
+.rp-positive {
+    color: #2ecc71;
+    font-weight: 700;
+}
+
+.rp-negative {
+    color: #ef4444;
+    font-weight: 700;
+}
+
+.session-empty {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+/* === MOBILNÉZET: PONTOS KÖZÉPRE IGAZÍTÁS (FŐOLDALHOZ IGAZÍTVA) === */
 @media (max-width: 768px) {
-  #dashboard-section {
-    padding: 20px 14px 50px !important;
-  }
+    html,
+    body {
+        overflow-x: hidden !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
 
-  .dashboard-grid {
-    grid-template-columns: 1fr !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 20px auto !important;
-    gap: 20px !important;
-    justify-items: center !important;
-  }
+    #dashboard-section {
+        width: 100% !important;
+        padding: 20px 12px 50px !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+    }
 
-  .player-card,
-  .weapon-comparison-card,
-  .dps-calculator-card,
-  .session-tracker-card,
-  .apex-session-card {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-height: auto !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    box-sizing: border-box !important;
-  }
+    .dashboard-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        gap: 18px !important;
+        box-sizing: border-box !important;
+    }
 
-  .player-card,
-  .weapon-comparison-card,
-  .dps-calculator-card {
-    padding: 20px !important;
-  }
+    .player-card,
+    .weapon-comparison-card,
+    .dps-calculator-card,
+    .session-tracker-card,
+    .apex-session-card,
+    .card {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+    }
 
-  #session-active-panel,
-  #session-idle-panel,
-  .session-tracker-card,
-  .apex-session-card {
-    overflow-x: hidden;
-    padding: 0.9rem !important;
-  }
+    .player-card,
+    .weapon-comparison-card,
+    .dps-calculator-card {
+        padding: 20px !important;
+    }
 
-  .session-header {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    text-align: center !important;
-    gap: 0.65rem !important;
-  }
+    .supplybin-button,
+    .input-group select,
+    #playerNameInput {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
 
-  .session-title {
-    font-size: 1.15rem !important;
-    line-height: 1.25 !important;
-    width: 100% !important;
-    margin: 0 !important;
-  }
+    #session-active-panel,
+    #session-idle-panel,
+    .session-tracker-card,
+    .apex-session-card {
+        overflow-x: hidden !important;
+        padding: 0.9rem !important;
+    }
 
-  #session-status-badge {
-    align-self: center !important;
-    font-size: 0.72rem !important;
-    padding: 0.3rem 0.7rem !important;
-    white-space: nowrap;
-  }
+    .session-header {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 0.65rem !important;
+    }
 
-  .session-kpis {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.6rem !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
+    .session-title {
+        font-size: 1.15rem !important;
+        line-height: 1.25 !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
 
-  .session-kpi-box {
-    min-width: 0 !important;
-    width: 100% !important;
-    padding: 0.65rem 0.5rem !important;
-    box-sizing: border-box !important;
-  }
+    #session-status-badge {
+        align-self: center !important;
+        font-size: 0.72rem !important;
+        padding: 0.3rem 0.7rem !important;
+        white-space: nowrap;
+    }
 
-  .session-controls {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 0.65rem !important;
-    width: 100% !important;
-    text-align: center !important;
-  }
+    .session-kpis {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.6rem !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
 
-  .session-btn-group {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 0.5rem !important;
-    width: 100% !important;
-  }
+    .session-kpi-box {
+        min-width: 0 !important;
+        width: 100% !important;
+        padding: 0.65rem 0.5rem !important;
+        box-sizing: border-box !important;
+    }
 
-  #session-sync-timer {
-    font-size: 0.78rem !important;
-    text-align: center !important;
-  }
+    .session-controls {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.65rem !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
 
-  .session-btn-group button,
-  #sync-session-btn,
-  #end-session-btn {
-    width: 100% !important;
-    margin-left: 0 !important;
-    padding: 0.65rem 0.5rem !important;
-    font-size: 0.75rem !important;
-    box-sizing: border-box !important;
-  }
+    .session-btn-group {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.5rem !important;
+        width: 100% !important;
+    }
 
-  #session-coach-panel > div:nth-child(2) {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.5rem !important;
-  }
+    #session-sync-timer {
+        font-size: 0.78rem !important;
+        text-align: center !important;
+    }
 
-  #session-coach-panel,
-  #session-chart-wrapper {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    overflow: hidden;
-  }
+    .session-btn-group button,
+    #sync-session-btn,
+    #end-session-btn {
+        width: 100% !important;
+        margin-left: 0 !important;
+        padding: 0.65rem 0.5rem !important;
+        font-size: 0.75rem !important;
+        box-sizing: border-box !important;
+    }
 
-  /* === MATCH ROW SZÖVEGKONTRASZT (DESKTOP + MOBIL) === */
-.session-match-row {
-  color: #e2e8f0;
-}
+    #session-coach-panel > div:nth-child(2) {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.5rem !important;
+    }
 
-.session-match-row .match-legend {
-  color: #ffffff;
-  font-weight: 600;
-}
+    #session-coach-panel,
+    #session-chart-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        overflow: hidden;
+    }
 
-.session-match-row .match-stat {
-  color: #cbd5e1;
-}
+    .session-match-row {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.35rem 0.6rem !important;
+        font-size: 0.78rem !important;
+        padding: 0.65rem 0.75rem !important;
+    }
 
-.session-match-row .match-stat strong {
-  color: #ffffff;
-}
+    header nav,
+    .header-nav,
+    .nav-links {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 10px 14px !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
 
-.session-match-row .match-time {
-  color: #94a3b8;
-  font-size: 0.78rem;
-}
-
-/* === MOBILNÉZET (EGYBESZERKESZTETT) === */
-@media (max-width: 768px) {
-  #dashboard-section {
-    padding: 20px 14px 50px !important;
-  }
-
-  .dashboard-grid {
-    grid-template-columns: 1fr !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 20px auto !important;
-    gap: 20px !important;
-    justify-items: center !important;
-  }
-
-  .player-card,
-  .weapon-comparison-card,
-  .dps-calculator-card,
-  .session-tracker-card,
-  .apex-session-card {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-height: auto !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    box-sizing: border-box !important;
-  }
-
-  .player-card,
-  .weapon-comparison-card,
-  .dps-calculator-card {
-    padding: 20px !important;
-  }
-
-  #session-active-panel,
-  #session-idle-panel,
-  .session-tracker-card,
-  .apex-session-card {
-    overflow-x: hidden;
-    padding: 0.9rem !important;
-  }
-
-  .session-header {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    text-align: center !important;
-    gap: 0.65rem !important;
-  }
-
-  .session-title {
-    font-size: 1.15rem !important;
-    line-height: 1.25 !important;
-    width: 100% !important;
-    margin: 0 !important;
-  }
-
-  #session-status-badge {
-    align-self: center !important;
-    font-size: 0.72rem !important;
-    padding: 0.3rem 0.7rem !important;
-    white-space: nowrap;
-  }
-
-  .session-kpis {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.6rem !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  .session-kpi-box {
-    min-width: 0 !important;
-    width: 100% !important;
-    padding: 0.65rem 0.5rem !important;
-    box-sizing: border-box !important;
-  }
-
-  .session-controls {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 0.65rem !important;
-    width: 100% !important;
-    text-align: center !important;
-  }
-
-  .session-btn-group {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 0.5rem !important;
-    width: 100% !important;
-  }
-
-  #session-sync-timer {
-    font-size: 0.78rem !important;
-    text-align: center !important;
-  }
-
-  .session-btn-group button,
-  #sync-session-btn,
-  #end-session-btn {
-    width: 100% !important;
-    margin-left: 0 !important;
-    padding: 0.65rem 0.5rem !important;
-    font-size: 0.75rem !important;
-    box-sizing: border-box !important;
-  }
-
-  #session-coach-panel > div:nth-child(2) {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.5rem !important;
-  }
-
-  #session-coach-panel,
-  #session-chart-wrapper {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    overflow: hidden;
-  }
-
-  .session-match-row {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 0.35rem 0.6rem !important;
-    font-size: 0.78rem !important;
-    padding: 0.65rem 0.75rem !important;
-  }
-
-  .featured-weapon-card,
-  #featured-weapon-card,
-  .featured-card {
-    height: auto !important;
-    min-height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-    padding-bottom: 24px !important;
-  }
-
-  .ticker-wrap,
-  .news-ticker,
-  .algs-banner,
-  .promo-banner {
-    width: 100% !important;
-    max-width: 100% !important;
-    padding-left: 12px !important;
-    padding-right: 12px !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-  }
-
-  header nav,
-  .header-nav,
-  .nav-links {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 10px 14px !important;
-    width: 100% !important;
-    text-align: center !important;
-  }
-
-  header nav a,
-  .header-nav a {
-    font-size: 0.82rem !important;
-    white-space: nowrap;
-  }
+    header nav a,
+    .header-nav a {
+        font-size: 0.82rem !important;
+        white-space: nowrap;
+    }
 }
