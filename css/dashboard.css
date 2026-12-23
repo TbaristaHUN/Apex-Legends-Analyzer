@@ -888,11 +888,58 @@
 .rp-negative { color: #ef4444; font-weight: 700; }
 .session-empty { color: #94a3b8; font-size: 0.85rem; text-align: center; padding: 0.75rem 0; }
 
+session-match-row {
+  color: #e2e8f0;
+}
+
+.session-match-row .match-legend {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.session-match-row .match-stat {
+  color: #cbd5e1;
+}
+
+.session-match-row .match-stat strong {
+  color: #ffffff;
+}
+
+.session-match-row .match-time {
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
+
 @media (max-width: 768px) {
+  #dashboard-section {
+    padding: 20px 14px 50px !important;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 20px auto !important;
+    gap: 20px !important;
+    justify-items: center !important;
+  }
+
+  .player-card,
+  .weapon-comparison-card,
+  .dps-calculator-card,
+  .session-tracker-card,
+  .apex-session-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
   .player-card,
   .weapon-comparison-card,
   .dps-calculator-card {
-    min-height: auto !important;
     padding: 20px !important;
   }
 
@@ -900,9 +947,6 @@
   #session-idle-panel,
   .session-tracker-card,
   .apex-session-card {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
     overflow-x: hidden;
     padding: 0.9rem !important;
   }
@@ -998,25 +1042,4 @@
     font-size: 0.78rem !important;
     padding: 0.65rem 0.75rem !important;
   }
-}
-.session-match-row {
-  color: #e2e8f0;
-}
-
-.session-match-row .match-legend {
-  color: #ffffff;
-  font-weight: 600;
-}
-
-.session-match-row .match-stat {
-  color: #cbd5e1;
-}
-
-.session-match-row .match-stat strong {
-  color: #ffffff;
-}
-
-.session-match-row .match-time {
-  color: #94a3b8;
-  font-size: 0.78rem;
 }
