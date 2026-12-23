@@ -1035,11 +1035,200 @@ session-match-row {
     overflow: hidden;
   }
 
+  /* === MATCH ROW SZÖVEGKONTRASZT (DESKTOP + MOBIL) === */
+.session-match-row {
+  color: #e2e8f0;
+}
+
+.session-match-row .match-legend {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.session-match-row .match-stat {
+  color: #cbd5e1;
+}
+
+.session-match-row .match-stat strong {
+  color: #ffffff;
+}
+
+.session-match-row .match-time {
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
+
+/* === MOBILNÉZET (EGYBESZERKESZTETT) === */
+@media (max-width: 768px) {
+  #dashboard-section {
+    padding: 20px 14px 50px !important;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 20px auto !important;
+    gap: 20px !important;
+    justify-items: center !important;
+  }
+
+  .player-card,
+  .weapon-comparison-card,
+  .dps-calculator-card,
+  .session-tracker-card,
+  .apex-session-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  .player-card,
+  .weapon-comparison-card,
+  .dps-calculator-card {
+    padding: 20px !important;
+  }
+
+  #session-active-panel,
+  #session-idle-panel,
+  .session-tracker-card,
+  .apex-session-card {
+    overflow-x: hidden;
+    padding: 0.9rem !important;
+  }
+
+  .session-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 0.65rem !important;
+  }
+
+  .session-title {
+    font-size: 1.15rem !important;
+    line-height: 1.25 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  #session-status-badge {
+    align-self: center !important;
+    font-size: 0.72rem !important;
+    padding: 0.3rem 0.7rem !important;
+    white-space: nowrap;
+  }
+
+  .session-kpis {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.6rem !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .session-kpi-box {
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 0.65rem 0.5rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .session-controls {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.65rem !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  .session-btn-group {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.5rem !important;
+    width: 100% !important;
+  }
+
+  #session-sync-timer {
+    font-size: 0.78rem !important;
+    text-align: center !important;
+  }
+
+  .session-btn-group button,
+  #sync-session-btn,
+  #end-session-btn {
+    width: 100% !important;
+    margin-left: 0 !important;
+    padding: 0.65rem 0.5rem !important;
+    font-size: 0.75rem !important;
+    box-sizing: border-box !important;
+  }
+
+  #session-coach-panel > div:nth-child(2) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.5rem !important;
+  }
+
+  #session-coach-panel,
+  #session-chart-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    overflow: hidden;
+  }
+
   .session-match-row {
     display: grid !important;
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 0.35rem 0.6rem !important;
     font-size: 0.78rem !important;
     padding: 0.65rem 0.75rem !important;
+  }
+
+  .featured-weapon-card,
+  #featured-weapon-card,
+  .featured-card {
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding-bottom: 24px !important;
+  }
+
+  .ticker-wrap,
+  .news-ticker,
+  .algs-banner,
+  .promo-banner {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  header nav,
+  .header-nav,
+  .nav-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 10px 14px !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  header nav a,
+  .header-nav a {
+    font-size: 0.82rem !important;
+    white-space: nowrap;
   }
 }
