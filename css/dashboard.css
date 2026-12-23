@@ -999,3 +999,24 @@
     padding: 0.65rem 0.75rem !important;
   }
 }
+.session-match-row {
+  color: #e2e8f0;
+}
+
+.session-match-row .match-legend {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.session-match-row .match-stat {
+  color: #cbd5e1;
+}
+
+.session-match-row .match-stat strong {
+  color: #ffffff;
+}
+
+.session-match-row .match-time {
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
