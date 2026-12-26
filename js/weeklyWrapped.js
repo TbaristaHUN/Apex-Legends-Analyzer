@@ -7,12 +7,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const contentEl = document.getElementById("wrapped-content");
     const badgeEl = document.getElementById("wrapped-badge");
 
-    // Teszteléshez alapértelmezett UID (TBaristaHUN)
-    const uid = "1006116034721";
+    const uid = localStorage.getItem("lastTrackedUid") || "1006116034721";
     const apiBase =
-    window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
-    ? "http://localhost:3000"
-    : "https://apex-legends-analyzer-1.onrender.com";
+      window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+        ? "http://localhost:3000"
+        : "https://apex-legends-analyzer-1.onrender.com";
 
     loadWrappedBtn.disabled = true;
     loadWrappedBtn.textContent = "LOADING...";
