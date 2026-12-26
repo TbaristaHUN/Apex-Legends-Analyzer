@@ -15,6 +15,7 @@ class LiveSessionTracker {
     this.secondsLeft = this.POLL_SECONDS;
     this.recordedMatches = [];
     this.chartInstance = null;
+    this.groupMode = "daily"; // "daily" | "weekly" | "all"
 
     this.cacheElements();
     this.ensureChartLibrary();
@@ -24,6 +25,7 @@ class LiveSessionTracker {
     window.addEventListener("languageChanged", () => {
       if (this.session) {
         this.renderCoachPanel();
+        this.renderMatchList();
       }
     });
   }
@@ -64,6 +66,43 @@ class LiveSessionTracker {
     this.startBtn?.addEventListener("click", () => this.startSession());
     this.syncNowBtn?.addEventListener("click", () => this.syncNow(true));
     this.endBtn?.addEventListener("click", () => this.endSession());
+  }
+
+  setGroupMode(mode) {
+    this.groupMode = mode;
+    this.renderMatchList();
+  }
+
+  getGroupKey(dateStr, mode) {
+    const d = new Date(dateStr);
+    const lang = this.getLang();
+    if (isNaN(d.getTime())) return lang === "hu" ? "Ismeretlen dátum" : "Unknown Date";
+
+    if (mode === "daily") {
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      const today = new Date();
+      const isToday =
+        d.getFullYear() === today.getFullYear() &&
+        d.getMonth() === today.getMonth() &&
+        d.getDate() === today.getDate();
+      const suffix = isToday ? (lang === "hu" ? " (Ma)" : " (Today)") : "";
+      return `${year}. ${month}. ${day}.${suffix}`;
+    }
+
+    if (mode === "weekly") {
+      const temp = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+      const dayNum = temp.getUTCDay() || 7;
+      temp.setUTCDate(temp.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(temp.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil(((temp - yearStart) / 86400000 + 1) / 7);
+      return lang === "hu"
+        ? `${temp.getUTCFullYear()}. ${weekNo}. hét`
+        : `${temp.getUTCFullYear()} · Week ${weekNo}`;
+    }
+
+    return lang === "hu" ? "Összes meccs" : "All Matches";
   }
 
   getCurrentPlayerTarget() {
@@ -182,7 +221,7 @@ class LiveSessionTracker {
         this.session = data.session;
         this.renderTotals(this.session);
         this.recordedMatches.push(data.latestMatch);
-        this.prependMatchCard(data.latestMatch, this.session.matches_played);
+        this.renderMatchList();
         this.renderCoachPanel();
         this.renderSessionChart();
       } else if (isManual && this.timerText) {
@@ -201,24 +240,124 @@ class LiveSessionTracker {
     try {
       const res = await fetch(`${SESSION_API_BASE}/session/${this.session.id}/history`);
       const data = await res.json();
-      this.matchList.innerHTML = "";
       this.recordedMatches = Array.isArray(data.matches) ? [...data.matches] : [];
 
-      if (this.recordedMatches.length === 0) {
-        this.matchList.innerHTML = `<p class="session-empty">No matches recorded yet. Play a match and click SYNC NOW or wait for auto-sync.</p>`;
-        this.renderCoachPanel();
-        this.renderSessionChart();
-        return;
-      }
-
-      this.recordedMatches.forEach((match, index) => {
-        this.prependMatchCard(match, index + 1);
-      });
+      this.renderMatchList();
       this.renderCoachPanel();
       this.renderSessionChart();
     } catch (err) {
       console.error("History betöltési hiba:", err);
     }
+  }
+
+  renderMatchList() {
+    if (!this.matchList) return;
+    const lang = this.getLang();
+
+    if (this.recordedMatches.length === 0) {
+      this.matchList.innerHTML = `<p class="session-empty">${
+        lang === "hu"
+          ? "Még nincs rögzített meccs. Játssz egy meccset, majd kattints a SYNC NOW gombra vagy várd meg az auto-syncet."
+          : "No matches recorded yet. Play a match and click SYNC NOW or wait for auto-sync."
+      }</p>`;
+      return;
+    }
+
+    const numbered = this.recordedMatches.map((m, i) => ({
+      ...m,
+      matchNumber: i + 1,
+    }));
+    const sorted = [...numbered].reverse();
+
+    const groups = {};
+    for (const m of sorted) {
+      const key = this.getGroupKey(m.captured_at || m.startedAt, this.groupMode);
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(m);
+    }
+
+    const btnStyle = (mode) => `
+      padding: 4px 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      border: 1px solid ${this.groupMode === mode ? "#ff6b00" : "rgba(255,255,255,0.18)"};
+      background: ${this.groupMode === mode ? "#ff6b00" : "rgba(0,0,0,0.4)"};
+      color: ${this.groupMode === mode ? "#0f172a" : "#cbd5e1"};
+      text-transform: uppercase;
+    `;
+
+    const lblDaily = lang === "hu" ? "Napi" : "Daily";
+    const lblWeekly = lang === "hu" ? "Heti" : "Weekly";
+    const lblAll = lang === "hu" ? "Összes" : "All";
+    const lblMatchWord = lang === "hu" ? "meccs" : "matches";
+
+    const filterBarHtml = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <span style="font-size:0.72rem; color:#94a3b8; font-weight:600;">
+          ${sorted.length} ${lblMatchWord}
+        </span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" style="${btnStyle("daily")}" onclick="window.sessionTracker.setGroupMode('daily')">${lblDaily}</button>
+          <button type="button" style="${btnStyle("weekly")}" onclick="window.sessionTracker.setGroupMode('weekly')">${lblWeekly}</button>
+          <button type="button" style="${btnStyle("all")}" onclick="window.sessionTracker.setGroupMode('all')">${lblAll}</button>
+        </div>
+      </div>
+    `;
+
+    const groupsHtml = Object.entries(groups)
+      .map(([label, list], index) => {
+        const totalKills = list.reduce((sum, m) => sum + Number(m.delta_kills || 0), 0);
+        const totalDmg = list.reduce((sum, m) => sum + Number(m.delta_damage || 0), 0);
+        const totalRp = list.reduce((sum, m) => sum + Number(m.delta_rp || 0), 0);
+        const rpColor = totalRp >= 0 ? "#2ecc71" : "#ff4d4d";
+        const rpSign = totalRp > 0 ? "+" : "";
+
+        const rowsHtml = list
+          .map((match) => {
+            const time = new Date(match.captured_at).toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+            });
+            const mRpSign = match.delta_rp >= 0 ? "+" : "";
+            const mRpClass = match.delta_rp >= 0 ? "rp-positive" : "rp-negative";
+
+            return `
+              <div class="session-match-row" style="margin-top:5px;">
+                <span class="match-num">MATCH #${match.matchNumber}</span>
+                <span class="match-legend">${match.active_legend}</span>
+                <span class="match-stat"><strong>${match.delta_kills}</strong> KILLS</span>
+                <span class="match-stat"><strong>${match.delta_damage}</strong> DMG</span>
+                <span class="match-rp ${mRpClass}">${mRpSign}${match.delta_rp} RP</span>
+                <span class="match-time">${time}</span>
+              </div>
+            `;
+          })
+          .join("");
+
+        const isOpen = index === 0 ? "open" : "";
+
+        return `
+          <details ${isOpen} style="margin-bottom:8px; background:rgba(0,0,0,0.32); border:1px solid rgba(255,107,0,0.28); border-radius:6px; padding:8px 10px;">
+            <summary style="cursor:pointer; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; list-style:none; font-weight:700; color:#ffbc0d; font-size:0.84rem; padding:2px 0;">
+              <span>▾ ${label} <span style="color:#94a3b8; font-weight:400; font-size:0.78rem;">(${list.length} ${lblMatchWord})</span></span>
+              <span style="display:flex; gap:12px; font-size:0.78rem; color:#e2e8f0; font-family:'Orbitron', sans-serif;">
+                <span>${totalKills} K</span>
+                <span>${totalDmg.toLocaleString()} DMG</span>
+                <span style="color:${rpColor};">${rpSign}${totalRp} RP</span>
+              </span>
+            </summary>
+            <div style="margin-top:8px;">
+              ${rowsHtml}
+            </div>
+          </details>
+        `;
+      })
+      .join("");
+
+    this.matchList.innerHTML = filterBarHtml + groupsHtml;
   }
 
   renderCoachPanel() {
@@ -267,7 +406,6 @@ class LiveSessionTracker {
       Number(m.delta_damage || 0) > Number(best.delta_damage || 0) ? m : best
     , this.recordedMatches[0]);
 
-    // Tilt / Hot Streak ellenőrzés
     const last3 = this.recordedMatches.slice(-3);
     const isTiltRisk = last3.length === 3 && last3.every((m) => Number(m.delta_rp || 0) < 0);
     const last2 = this.recordedMatches.slice(-2);
@@ -486,28 +624,6 @@ class LiveSessionTracker {
       this.kpiRp.textContent = rp >= 0 ? `+${rp}` : `${rp}`;
       this.kpiRp.style.color = rp >= 0 ? "#2ecc71" : "#ff4d4d";
     }
-  }
-
-  prependMatchCard(match, matchNumber) {
-    if (!this.matchList) return;
-    const emptyMsg = this.matchList.querySelector(".session-empty");
-    if (emptyMsg) emptyMsg.remove();
-
-    const time = new Date(match.captured_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    const rpSign = match.delta_rp >= 0 ? "+" : "";
-    const rpClass = match.delta_rp >= 0 ? "rp-positive" : "rp-negative";
-
-    const card = document.createElement("div");
-    card.className = "session-match-row";
-    card.innerHTML = `
-      <span class="match-num">MATCH #${matchNumber}</span>
-      <span class="match-legend">${match.active_legend}</span>
-      <span class="match-stat"><strong>${match.delta_kills}</strong> KILLS</span>
-      <span class="match-stat"><strong>${match.delta_damage}</strong> DMG</span>
-      <span class="match-rp ${rpClass}">${rpSign}${match.delta_rp} RP</span>
-      <span class="match-time">${time}</span>
-    `;
-    this.matchList.prepend(card);
   }
 }
 
