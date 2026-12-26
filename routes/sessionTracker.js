@@ -128,7 +128,6 @@ function normalizeMatch(match) {
 function createSessionTrackerRouter({ pool, axios, apiKey }) {
   const router = express.Router();
 
-  // 1. Match History lekérése a /games végpontról
   router.get("/session/matches/:uid", async (req, res) => {
     try {
       const { uid } = req.params;
@@ -338,11 +337,18 @@ function createSessionTrackerRouter({ pool, axios, apiKey }) {
       );
       const lastSnap = lastSnapRes.rows[0];
 
+      const lastRaw = lastSnap?.raw_legend_stats;
+      const lastStartedAt =
+        typeof lastRaw === "string"
+          ? JSON.parse(lastRaw)?.startedAt
+          : lastRaw?.startedAt;
+
       if (
         lastSnap &&
-        latest.rpScore === lastSnap.current_rp &&
-        latest.kills === 0 &&
-        latest.damage === 0
+        ((latest.startedAt && latest.startedAt === lastStartedAt) ||
+          (latest.rpScore === lastSnap.current_rp &&
+            latest.damage === lastSnap.delta_damage &&
+            latest.kills === lastSnap.delta_kills))
       ) {
         return res.json({ updated: false, session, message: "Még nincs új meccs adat." });
       }
