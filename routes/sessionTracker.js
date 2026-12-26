@@ -1,5 +1,7 @@
 const express = require("express");
 
+const APEX_API_BASE = "https://api.apexlegendsstatus.com";
+
 function extractPlayerTotals(apiData) {
   const global = apiData.global || {};
   const legendsAll = apiData.legends?.all || {};
@@ -62,8 +64,189 @@ function extractPlayerTotals(apiData) {
   };
 }
 
+function normalizeMatch(match) {
+  const gameData = Array.isArray(match.gameData) ? match.gameData : [];
+
+  const getStat = (matchFn) => {
+    const found = gameData.find(matchFn);
+    return found ? Number(found.value || 0) : 0;
+  };
+
+  const rawKills = getStat((d) => {
+    const k = String(d.key || "").toLowerCase();
+    const n = String(d.name || "").toLowerCase();
+    return (k.includes("kills") || n.includes("br kills")) && !n.includes("season");
+  });
+
+  const rawDamage = getStat((d) => {
+    const k = String(d.key || "").toLowerCase();
+    const n = String(d.name || "").toLowerCase();
+    return k.includes("damage") || n.includes("br damage");
+  });
+
+  const rawHeadshots = getStat((d) => {
+    const k = String(d.key || "").toLowerCase();
+    const n = String(d.name || "").toLowerCase();
+    return k.includes("headshot") || n.includes("headshot");
+  });
+
+  const cleanDamage = rawDamage >= 0 && rawDamage <= 15000 ? rawDamage : 0;
+  const cleanKills = rawKills >= 0 && rawKills <= 60 ? rawKills : 0;
+  const cleanHeadshots = rawHeadshots >= 0 && rawHeadshots <= 200 ? rawHeadshots : 0;
+  const cleanLengthSecs = Math.max(0, Number(match.gameLengthSecs || 0));
+
+  const mapRaw = String(match.map || "UNKNOWN");
+  const cleanMap = mapRaw
+    .replace(/_rotation$/i, "")
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+
+  return {
+    uid: String(match.uid || ""),
+    name: match.name || "Unknown",
+    legend: match.legendPlayed || "Unknown",
+    mode: match.gameMode || "BATTLE_ROYALE",
+    map: mapRaw === "UNKNOWN" ? "Unknown Map" : cleanMap,
+    lengthSecs: cleanLengthSecs,
+    startedAt: match.gameStartTimestamp
+      ? new Date(Number(match.gameStartTimestamp) * 1000).toISOString()
+      : null,
+    endedAt: match.gameEndTimestamp
+      ? new Date(Number(match.gameEndTimestamp) * 1000).toISOString()
+      : null,
+    kills: cleanKills,
+    damage: cleanDamage,
+    damageGlitched: rawDamage !== cleanDamage,
+    headshots: cleanHeadshots,
+    rpChange: Number(match.BRScoreChange || 0),
+    rpScore: Number(match.BRScore || 0),
+    rankImg: match.BRRankImg || null,
+    isPartyFull: Boolean(match.isPartyFull),
+  };
+}
+
 function createSessionTrackerRouter({ pool, axios, apiKey }) {
   const router = express.Router();
+
+  // 1. Match History lekérése a /games végpontról
+  router.get("/session/matches/:uid", async (req, res) => {
+    try {
+      const { uid } = req.params;
+      if (!uid) {
+        return res.status(400).json({ error: "Hiányzó player UID." });
+      }
+
+      const { data: rawMatches } = await axios.get(`${APEX_API_BASE}/games`, {
+        params: { auth: apiKey, uid },
+      });
+
+      const list = Array.isArray(rawMatches) ? rawMatches : [];
+      const matches = list.map(normalizeMatch);
+
+      res.json({
+        uid,
+        count: matches.length,
+        matches,
+      });
+    } catch (err) {
+      console.error("Match history error:", err.message);
+      res.status(500).json({
+        error: "Nem sikerült lekérni a meccselőzményeket.",
+        details: err.message,
+      });
+    }
+  });
+
+  router.get("/session/weekly-wrapped/:uid", async (req, res) => {
+    try {
+      const { uid } = req.params;
+      if (!uid) {
+        return res.status(400).json({ error: "Hiányzó player UID." });
+      }
+
+      const { data: rawMatches } = await axios.get(`${APEX_API_BASE}/games`, {
+        params: { auth: apiKey, uid },
+      });
+
+      const list = Array.isArray(rawMatches) ? rawMatches : [];
+      const allMatches = list.map(normalizeMatch);
+
+      const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+      const weeklyMatches = allMatches.filter((m) => {
+        if (!m.startedAt) return false;
+        return new Date(m.startedAt).getTime() >= sevenDaysAgo;
+      });
+
+      if (weeklyMatches.length === 0) {
+        return res.json({
+          uid,
+          hasData: false,
+          message: "Nincs meccsadat az elmúlt 7 napból.",
+          matchesAnalyzed: 0,
+        });
+      }
+
+      let totalKills = 0;
+      let totalDamage = 0;
+      let totalRpChange = 0;
+      let totalTimeSecs = 0;
+      let validDamageMatches = 0;
+
+      const legendCounts = {};
+      const mapCounts = {};
+      let bestMatch = weeklyMatches[0];
+
+      for (const m of weeklyMatches) {
+        totalKills += m.kills;
+        totalRpChange += m.rpChange;
+        totalTimeSecs += m.lengthSecs;
+
+        if (!m.damageGlitched && m.damage > 0) {
+          totalDamage += m.damage;
+          validDamageMatches++;
+        }
+
+        legendCounts[m.legend] = (legendCounts[m.legend] || 0) + 1;
+        if (m.map && m.map !== "Unknown Map") {
+          mapCounts[m.map] = (mapCounts[m.map] || 0) + 1;
+        }
+
+        if (m.rpChange > bestMatch.rpChange) {
+          bestMatch = m;
+        }
+      }
+
+      const topLegend =
+        Object.entries(legendCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || "Unknown";
+      const topMap =
+        Object.entries(mapCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || "Unknown Map";
+
+      res.json({
+        uid,
+        playerName: weeklyMatches[0].name,
+        hasData: true,
+        periodDays: 7,
+        matchesAnalyzed: weeklyMatches.length,
+        totals: {
+          kills: totalKills,
+          damage: totalDamage,
+          avgDamage: validDamageMatches > 0 ? Math.round(totalDamage / validDamageMatches) : 0,
+          rpChange: totalRpChange,
+          playTimeMinutes: Math.round(totalTimeSecs / 60),
+        },
+        topLegend,
+        topMap,
+        bestMatch,
+        currentRankImg: weeklyMatches[0].rankImg,
+      });
+    } catch (err) {
+      console.error("Weekly wrapped error:", err.message);
+      res.status(500).json({
+        error: "Nem sikerült legenerálni a Weekly Wrapped összegzést.",
+        details: err.message,
+      });
+    }
+  });
 
   router.post("/session/start", async (req, res) => {
     try {
@@ -72,7 +255,7 @@ function createSessionTrackerRouter({ pool, axios, apiKey }) {
         return res.status(400).json({ error: "Hiányzó player vagy platform." });
       }
 
-      const { data: apiData } = await axios.get("https://api.mozambiquehe.re/bridge", {
+      const { data: apiData } = await axios.get(`${APEX_API_BASE}/bridge`, {
         params: { auth: apiKey, player, platform },
       });
       const stats = extractPlayerTotals(apiData);
@@ -142,7 +325,7 @@ function createSessionTrackerRouter({ pool, axios, apiKey }) {
       );
       const lastSnap = lastSnapRes.rows[0];
 
-      const { data: apiData } = await axios.get("https://api.mozambiquehe.re/bridge", {
+      const { data: apiData } = await axios.get(`${APEX_API_BASE}/bridge`, {
         params: { auth: apiKey, uid: session.player_uid, platform: session.platform },
       });
       const current = extractPlayerTotals(apiData);

@@ -187,11 +187,67 @@
                 </div>
             </div>
 
+            <div class="card weekly-wrapped-card" id="weekly-wrapped-card">
+                <div class="session-header">
+                    <div>
+                        <h3 class="session-title">WEEKLY WRAPPED</h3>
+                        <p class="session-subtitle" id="wrapped-period">Last 7 Days Summary</p>
+                    </div>
+                    <span class="session-badge is-live" id="wrapped-badge">READY</span>
+                </div>
+
+                <div class="wrapped-controls">
+                    <button type="button" class="supplybin-button" id="load-wrapped-btn">
+                        LOAD MY WRAPPED
+                    </button>
+                </div>
+
+                <div id="wrapped-content" style="display: none; margin-top: 1.2rem;">
+                    <div class="wrapped-player-row">
+                        <img id="wrapped-rank-img" src="" alt="Rank" class="wrapped-rank-img" />
+                        <div>
+                            <div class="wrapped-player-name" id="wrapped-player-name">-</div>
+                            <div class="wrapped-top-tags">
+                                Top Legend: <strong id="wrapped-top-legend">-</strong> ·
+                                Top Map: <strong id="wrapped-top-map">-</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="session-kpis" style="margin-top: 1rem;">
+                        <div class="session-kpi-box">
+                            <span>Matches</span>
+                            <strong id="wrapped-matches">0</strong>
+                        </div>
+                        <div class="session-kpi-box">
+                            <span>Kills</span>
+                            <strong id="wrapped-kills">0</strong>
+                        </div>
+                        <div class="session-kpi-box">
+                            <span>Avg Damage</span>
+                            <strong id="wrapped-avg-dmg">0</strong>
+                        </div>
+                        <div class="session-kpi-box">
+                            <span>Net RP</span>
+                            <strong id="wrapped-rp">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="wrapped-best-match" id="wrapped-best-match">
+                        Best Match: -
+                    </div>
+
+                    <div class="wrapped-watermark">APEX//ANALYZER · SHAREABLE REPORT</div>
+                </div>
+
+                <p id="wrapped-status" class="session-empty" style="display: none;"></p>
+            </div>
+
             <div class="calculator-info-panel">
                 <h4 data-i18n="session.method_title">HOW LIVE SESSION TRACKING WORKS</h4>
                 <p data-i18n="session.method_body">
                     When you start a session, the backend captures a baseline snapshot of your
-                    career statistics from the official Mozambique API and stores it in PostgreSQL.
+                    career statistics from the official Apex Legends Status API and stores it in PostgreSQL.
                     Every 60 seconds (or upon manual sync), a new snapshot is compared against the
                     previous state to calculate match-by-match deltas:
                 </p>
@@ -248,5 +304,6 @@
     <script src="js/i18n.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/sessionTracker.js"></script>
+    <script src="js/weeklyWrapped.js"></script>
 </body>
 </html>
