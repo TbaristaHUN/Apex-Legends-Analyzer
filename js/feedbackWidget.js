@@ -1,10 +1,14 @@
-const rawBase =
+(function () {
+  const rawBase =
     typeof API_BASE_URL !== "undefined"
       ? API_BASE_URL
       : window.ApexAnalyzer?.baseUrl ||
         (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
           ? "http://localhost:3000"
           : "https://apex-legends-analyzer-1.onrender.com");
+
+  const FEEDBACK_API_BASE =
+    String(rawBase).replace(/\/api\/?$/, "").replace(/\/$/, "") + "/api/feedback";
 
   const FEEDBACK_API_BASE =
     String(rawBase).replace(/\/api\/?$/, "").replace(/\/$/, "") + "/api/feedback";
