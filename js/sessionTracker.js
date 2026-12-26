@@ -263,6 +263,7 @@ class LiveSessionTracker {
       return;
     }
 
+    // Sorszám hozzárendelése, majd legújabb elöl sorrend
     const numbered = this.recordedMatches.map((m, i) => ({
       ...m,
       matchNumber: i + 1,
@@ -406,6 +407,7 @@ class LiveSessionTracker {
       Number(m.delta_damage || 0) > Number(best.delta_damage || 0) ? m : best
     , this.recordedMatches[0]);
 
+    // Tilt / Hot Streak ellenőrzés
     const last3 = this.recordedMatches.slice(-3);
     const isTiltRisk = last3.length === 3 && last3.every((m) => Number(m.delta_rp || 0) < 0);
     const last2 = this.recordedMatches.slice(-2);
