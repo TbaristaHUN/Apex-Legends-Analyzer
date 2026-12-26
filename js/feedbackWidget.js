@@ -10,9 +10,6 @@
   const FEEDBACK_API_BASE =
     String(rawBase).replace(/\/api\/?$/, "").replace(/\/$/, "") + "/api/feedback";
 
-  const FEEDBACK_API_BASE =
-    String(rawBase).replace(/\/api\/?$/, "").replace(/\/$/, "") + "/api/feedback";
-
   function initFeedbackWidget() {
     if (document.getElementById("fb-fab-btn")) return;
 
