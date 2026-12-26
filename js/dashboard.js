@@ -314,12 +314,14 @@ async function searchPlayer() {
 
         const data = await response.json();
         const globalData = data.global || {};
+        const rankData = data.rank || {};
+        const legendData = data.legend || {};
+
+        // Dinamikus UID mentése a Weekly Wrapped számára
         if (globalData.uid) {
             localStorage.setItem("lastTrackedUid", String(globalData.uid));
             localStorage.setItem("lastTrackedPlayer", globalData.name || playerName);
         }
-        const rankData = data.rank || {};
-        const legendData = data.legend || {};
 
         const platformElement = document.getElementById("resPlayerPlatform");
         if (platformElement) {
