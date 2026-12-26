@@ -49,6 +49,46 @@ function createFeedbackRouter({ pool }) {
         ]
       );
 
+      if (process.env.DISCORD_WEBHOOK_URL) {
+        const stars = validRating
+          ? "★".repeat(validRating) + "☆".repeat(5 - validRating)
+          : "Nincs értékelés";
+        const colorMap = {
+          bug: 0xef4444,
+          feature: 0x3b82f6,
+          design: 0xa855f7,
+          general: 0xff6b00,
+        };
+
+        fetch(process.env.DISCORD_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            embeds: [
+              {
+                title: `Új visszajelzés (${cleanCategory.toUpperCase()})`,
+                description: String(message).trim().slice(0, 2000),
+                color: colorMap[cleanCategory] || 0xff6b00,
+                fields: [
+                  { name: "Értékelés", value: stars, inline: true },
+                  {
+                    name: "Játékos",
+                    value: playerName ? String(playerName).trim().slice(0, 80) : "Névtelen",
+                    inline: true,
+                  },
+                  {
+                    name: "Oldal",
+                    value: pageUrl ? String(pageUrl).slice(0, 300) : "Ismeretlen",
+                    inline: false,
+                  },
+                ],
+                timestamp: new Date().toISOString(),
+              },
+            ],
+          }),
+        }).catch((err) => console.error("Discord webhook error:", err.message));
+      }
+
       res.status(201).json({
         ok: true,
         id: result.rows[0].id,
