@@ -316,6 +316,19 @@ function createSessionTrackerRouter({ pool, axios, apiKey }) {
       }
       const session = sessionRes.rows[0];
 
+      const { data: rawMatches } = await axios.get(`${APEX_API_BASE}/games`, {
+        params: { auth: apiKey, uid: session.player_uid },
+      });
+
+      const list = Array.isArray(rawMatches) ? rawMatches : [];
+      const matches = list.map(normalizeMatch);
+
+      if (matches.length === 0) {
+        return res.json({ updated: false, session, message: "Még nincs elérhető meccsadat." });
+      }
+
+      const latest = matches[0];
+
       const lastSnapRes = await pool.query(
         `SELECT * FROM session_snapshots 
          WHERE session_id = $1 
@@ -325,18 +338,18 @@ function createSessionTrackerRouter({ pool, axios, apiKey }) {
       );
       const lastSnap = lastSnapRes.rows[0];
 
-      const { data: apiData } = await axios.get(`${APEX_API_BASE}/bridge`, {
-        params: { auth: apiKey, uid: session.player_uid, platform: session.platform },
-      });
-      const current = extractPlayerTotals(apiData);
-
-      const deltaKills = Math.max(0, current.kills - lastSnap.cumulative_kills);
-      const deltaDamage = Math.max(0, current.damage - lastSnap.cumulative_damage);
-      const deltaRp = current.rp - lastSnap.current_rp;
-
-      if (deltaKills === 0 && deltaDamage === 0 && deltaRp === 0) {
+      if (
+        lastSnap &&
+        latest.rpScore === lastSnap.current_rp &&
+        latest.kills === 0 &&
+        latest.damage === 0
+      ) {
         return res.json({ updated: false, session, message: "Még nincs új meccs adat." });
       }
+
+      const deltaKills = latest.kills;
+      const deltaDamage = latest.damage;
+      const deltaRp = latest.rpChange;
 
       const newSnapRes = await pool.query(
         `INSERT INTO session_snapshots 
@@ -345,14 +358,14 @@ function createSessionTrackerRouter({ pool, axios, apiKey }) {
          RETURNING *`,
         [
           sessionId,
-          current.activeLegend,
-          current.rp,
-          current.kills,
-          current.damage,
+          latest.legend,
+          latest.rpScore,
+          (lastSnap?.cumulative_kills || 0) + deltaKills,
+          (lastSnap?.cumulative_damage || 0) + deltaDamage,
           deltaKills,
           deltaDamage,
           deltaRp,
-          JSON.stringify(current.rawLegends),
+          JSON.stringify(latest),
         ]
       );
 
