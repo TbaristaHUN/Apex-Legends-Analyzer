@@ -10,9 +10,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // Teszteléshez alapértelmezett UID (TBaristaHUN)
     const uid = "1006116034721";
     const apiBase =
-      typeof API_BASE_URL !== "undefined"
-        ? API_BASE_URL
-        : "http://localhost:3000";
+    window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+    ? "http://localhost:3000"
+    : "https://apex-legends-analyzer-1.onrender.com";
 
     loadWrappedBtn.disabled = true;
     loadWrappedBtn.textContent = "LOADING...";
