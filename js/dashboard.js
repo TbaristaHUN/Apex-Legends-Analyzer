@@ -210,12 +210,10 @@ function renderDpsAndTtkResult(weapon) {
     const rpm = Number(weapon.rpm) || 0;
     const dps = rpm > 0 ? Math.round((damage * rpm) / 60) : 0;
 
-    // TTK számítás: az első golyó 0 ms-nál csapódik be, a többi (shots - 1) intervallumban
     const shotsToKill = damage > 0 ? Math.ceil(selectedShieldHp / damage) : 0;
     const ttkSeconds = rpm > 0 && shotsToKill > 1 ? ((shotsToKill - 1) * 60) / rpm : 0;
     const ttkMs = Math.round(ttkSeconds * 1000);
 
-    // Tárkapacitás ellenőrzés
     const magSize = Number(weapon.mag_sizes?.[magLevel] || weapon.mag_sizes?.base || 0);
     const oneClipPossible = magSize > 0 ? magSize >= shotsToKill : true;
     const totalMagDamage = magSize * damage;
@@ -316,6 +314,10 @@ async function searchPlayer() {
 
         const data = await response.json();
         const globalData = data.global || {};
+        if (globalData.uid) {
+            localStorage.setItem("lastTrackedUid", String(globalData.uid));
+            localStorage.setItem("lastTrackedPlayer", globalData.name || playerName);
+        }
         const rankData = data.rank || {};
         const legendData = data.legend || {};
 
