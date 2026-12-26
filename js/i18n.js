@@ -10,7 +10,7 @@ const TRANSLATIONS = {
     "nav.weapons": "Weapon Database",
     "nav.tierlist": "Tier List",
     "nav.tierlist_full": "Weapon Tier List",
-    "hero.subtitle": "No more guesswork. Just pure stats.",
+    "hero.subtitle": "Dominate the Apex Games with data",
     "meta.subtitle": "ALGS Pro Meta Radar & Loadout Builder",
     "weapons.subtitle": "Weapon Analytics Database",
     "tierlist.subtitle": "Weapon Analytics",
