@@ -42,6 +42,9 @@ app.use(
 );
 app.use("/api", createSessionTrackerRouter({ pool, axios, apiKey }));
 app.use("/api", createMetaRouter({ pool, axios, apiKey, calculateMetaScore }));
+app.use("/api", createSessionTrackerRouter({ pool, axios, apiKey }));
+app.use("/api", createMetaRouter({ pool, axios, apiKey, calculateMetaScore }));
+app.use("/api", createFeedbackRouter({ pool }));
 
 if (require.main === module) {
     verifyDatabaseConnection();
