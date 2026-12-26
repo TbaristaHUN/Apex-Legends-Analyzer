@@ -15,6 +15,8 @@ const createMetaRouter = require("./routes/metaRoutes");
 const getFeaturedWeapon = require("./services/featuredWeapon");
 const calculateMetaScore = require("./services/metaScore");
 const weaponService = require("./services/weaponService");
+const createFeedbackRouter = require("./routes/feedback");
+app.use("/api", createFeedbackRouter({ pool }));
 
 const app = express();
 const port = process.env.PORT || 3000;
