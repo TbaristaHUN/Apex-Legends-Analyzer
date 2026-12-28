@@ -39,8 +39,8 @@ window.switchPlayerWidgetTab = function (tab) {
   }
 };
 
-window.copyPlayerShareLink = function (playerName) {
-  const url = `${window.location.origin}/analyze.html?player=${encodeURIComponent(playerName)}`;
+window.copyPlayerShareLink = function (playerName, platform = "PC") {
+  const url = `${window.location.origin}/player.html?name=${encodeURIComponent(playerName)}&platform=${encodeURIComponent(platform || "PC")}`;
   navigator.clipboard?.writeText(url).then(() => {
     const btn = document.getElementById("pw-share-btn");
     if (btn) {
@@ -143,6 +143,7 @@ async function loadPinnedPlayer(playerName) {
     }
 
     const cleanName = data.global.name;
+    const platform = data.platform || "PC";
     localStorage.setItem(STORAGE_PLAYER_KEY, cleanName);
 
     const cacheKey = `${STORAGE_RANK_CACHE_PREFIX}${cleanName.toLowerCase()}`;
@@ -211,7 +212,7 @@ async function loadPinnedPlayer(playerName) {
       <div id="pw-profile-view" style="font-size: 0.8rem; line-height: 1.45;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <strong style="color: #fff; font-size: 0.92rem;">${escapeHtml(cleanName)}</strong>
-          <span style="font-size: 0.68rem; color: #ff6b00; border: 1px solid rgba(255,107,0,0.4); padding: 0.1rem 0.4rem; border-radius: 3px;">${escapeHtml(data.platform || "PC")}</span>
+          <span style="font-size: 0.68rem; color: #ff6b00; border: 1px solid rgba(255,107,0,0.4); padding: 0.1rem 0.4rem; border-radius: 3px;">${escapeHtml(platform)}</span>
         </div>
         ${rankBlockHtml}
         <div style="color: #cbd5e1; font-size: 0.76rem; margin-top: 0.15rem;">
@@ -229,7 +230,7 @@ async function loadPinnedPlayer(playerName) {
             ${escapeHtml(tr("pw.go_builder", "Loadout Builder →"))}
           </a>
         </div>
-        <button type="button" id="pw-share-btn" onclick="copyPlayerShareLink('${escapeHtml(cleanName)}')"
+        <button type="button" id="pw-share-btn" onclick="copyPlayerShareLink('${escapeHtml(cleanName)}', '${escapeHtml(platform)}')"
           style="width: 100%; padding: 0.35rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); border-radius: 4px; color: #e2e8f0; font-size: 0.72rem; cursor: pointer;">
           ${lang === "hu" ? "📋 Megosztási link másolása (Discord / Twitch)" : "📋 Copy Shareable Profile Link"}
         </button>
