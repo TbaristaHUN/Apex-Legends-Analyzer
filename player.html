@@ -9,16 +9,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     body {
       background: #0b0f19;
       color: #f8fafc;
       font-family: 'Roboto', sans-serif;
       margin: 0;
-      padding: 2rem 1rem 4rem;
+      padding: 2rem 1.25rem 4rem;
     }
     .profile-wrapper {
-      max-width: 900px;
+      max-width: 1180px;
       margin: 0 auto;
     }
     .profile-topbar {
@@ -29,74 +30,110 @@
       flex-wrap: wrap;
       gap: 1rem;
     }
-    .profile-card-hero {
+    .profile-topbar a {
+      color: #ffbc0d;
+      text-decoration: none;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+    }
+    .copy-btn {
+      background: rgba(255, 188, 13, 0.12);
+      border: 1px solid #ffbc0d;
+      color: #ffbc0d;
+      padding: 7px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      transition: background 0.2s;
+    }
+    .copy-btn:hover {
+      background: rgba(255, 188, 13, 0.25);
+    }
+
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .profile-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .profile-card-hero,
+    .panel-card {
       background: linear-gradient(145deg, #111827, #0f172a);
-      border: 1px solid rgba(255, 107, 0, 0.45);
+      border: 1px solid rgba(255, 107, 0, 0.42);
       border-radius: 12px;
-      padding: 2rem;
+      padding: 1.75rem;
       box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
     }
+
     .hero-header {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
     }
     .hero-legend-img {
-      width: 110px;
-      height: 110px;
+      width: 105px;
+      height: 105px;
       object-fit: contain;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.04);
       padding: 6px;
-      border: 1px solid rgba(255, 107, 0, 0.3);
+      border: 1px solid rgba(255, 107, 0, 0.35);
     }
     .hero-name {
       font-family: 'Orbitron', sans-serif;
-      font-size: 2rem;
-      margin: 0 0 0.4rem;
+      font-size: 1.9rem;
+      margin: 0 0 0.45rem;
       color: #ff6b00;
     }
     .hero-meta {
       display: flex;
-      gap: 0.75rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: #cbd5e1;
     }
     .meta-pill {
       background: rgba(255, 255, 255, 0.06);
       padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
     .hero-rank-box {
       margin-left: auto;
       text-align: center;
     }
     .hero-rank-img {
-      width: 78px;
-      height: 78px;
+      width: 74px;
+      height: 74px;
       object-fit: contain;
     }
+
     .hero-stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1rem;
-      margin-top: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.25rem;
     }
     .stat-tile {
       background: rgba(0, 0, 0, 0.35);
       border: 1px solid rgba(255, 107, 0, 0.25);
       border-radius: 8px;
-      padding: 1rem;
+      padding: 0.95rem;
       text-align: center;
     }
     .stat-tile span {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       color: #94a3b8;
       text-transform: uppercase;
       letter-spacing: 0.6px;
@@ -104,9 +141,67 @@
     }
     .stat-tile strong {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       color: #ffbc0d;
     }
+    .panel-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      color: #ff6b00;
+      margin: 0 0 0.25rem;
+      letter-spacing: 0.5px;
+    }
+    .panel-subtitle {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin: 0 0 1rem;
+    }
+    .chart-box {
+      position: relative;
+      height: 245px;
+      width: 100%;
+    }
+
+    /* Weekly Wrapped blokk (teljes szélességű alul) */
+    .wrapped-section {
+      margin-top: 1.5rem;
+    }
+    .wrapped-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 0.75rem;
+    }
+    .wrapped-badge {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 255, 157, 0.12);
+      color: #00ff9d;
+      border: 1px solid rgba(0, 255, 157, 0.35);
+    }
+    .wrapped-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.9rem;
+    }
+    .best-match-box {
+      margin-top: 1rem;
+      background: rgba(0, 255, 157, 0.06);
+      border: 1px solid rgba(0, 255, 157, 0.28);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+    .rp-positive { color: #2ecc71; font-weight: 700; }
+    .rp-negative { color: #ef4444; font-weight: 700; }
+
     .profile-status {
       text-align: center;
       padding: 3rem 1rem;
@@ -118,32 +213,75 @@
 <body>
   <div class="profile-wrapper">
     <div class="profile-topbar">
-      <a href="analyze.html" style="color:#ffbc0d; text-decoration:none; font-family:'Orbitron', sans-serif; font-size:0.85rem;">← VISSZA A DASHBOARDRA</a>
-      <button id="copy-profile-link" type="button" style="background:rgba(255,188,13,0.12); border:1px solid #ffbc0d; color:#ffbc0d; padding:6px 14px; border-radius:6px; cursor:pointer; font-family:'Orbitron', sans-serif; font-size:0.75rem;">
-        🔗 LINK MÁSOLÁSA
-      </button>
+      <a href="analyze.html">← VISSZA A DASHBOARDRA</a>
+      <button id="copy-profile-link" type="button" class="copy-btn">🔗 LINK MÁSOLÁSA</button>
     </div>
 
     <div id="profile-status" class="profile-status">Játékosprofil betöltése...</div>
 
-    <div id="profile-card" class="profile-card-hero" style="display:none;">
-      <div class="hero-header">
-        <img id="p-legend-img" src="" alt="Legend" class="hero-legend-img" style="display:none;" />
-        <div>
-          <h1 id="p-name" class="hero-name">-</h1>
-          <div class="hero-meta">
-            <span class="meta-pill">Platform: <strong id="p-platform">PC</strong></span>
-            <span class="meta-pill">Main Legend: <strong id="p-legend">-</strong></span>
-            <span class="meta-pill">Level: <strong id="p-level">-</strong></span>
+    <div id="profile-main" style="display:none;">
+      <div class="profile-layout">
+
+        <div class="profile-card-hero">
+          <div class="hero-header">
+            <img id="p-legend-img" src="" alt="Legend" class="hero-legend-img" style="display:none;" />
+            <div>
+              <h1 id="p-name" class="hero-name">-</h1>
+              <div class="hero-meta">
+                <span class="meta-pill">Platform: <strong id="p-platform">PC</strong></span>
+                <span class="meta-pill">Main Legend: <strong id="p-legend">-</strong></span>
+                <span class="meta-pill">Level: <strong id="p-level">-</strong></span>
+              </div>
+            </div>
+            <div class="hero-rank-box">
+              <img id="p-rank-img" src="" alt="Rank" class="hero-rank-img" style="display:none;" />
+              <div id="p-rank-name" style="font-family:'Orbitron', sans-serif; font-size:0.85rem; color:#ffbc0d;">-</div>
+            </div>
           </div>
+
+          <div id="p-stats-grid" class="hero-stats-grid"></div>
         </div>
-        <div class="hero-rank-box">
-          <img id="p-rank-img" src="" alt="Rank" class="hero-rank-img" style="display:none;" />
-          <div id="p-rank-name" style="font-family:'Orbitron', sans-serif; font-size:0.85rem; color:#ffbc0d;">-</div>
+
+        <div class="panel-card">
+          <h2 class="panel-title">PERFORMANCE TELEMETRY</h2>
+          <p class="panel-subtitle" id="chart-subtitle">Heti statisztikai összefoglaló (Chart.js)</p>
+          <div class="chart-box">
+            <canvas id="profile-telemetry-chart"></canvas>
+          </div>
+          <p id="chart-empty" style="display:none; text-align:center; color:#94a3b8; font-size:0.82rem; margin-top:0.75rem;">
+            Nincs elég heti session adat a grafikonhoz — rögzíts legalább 1 meccset a Live Session Trackerben.
+          </p>
         </div>
       </div>
 
-      <div id="p-stats-grid" class="hero-stats-grid"></div>
+      <!-- ALSÓ SZEKCIÓ: Automatikus Weekly Wrapped -->
+      <div class="panel-card wrapped-section" id="pw-wrapped-card">
+        <div class="wrapped-header">
+          <div>
+            <h2 class="panel-title">WEEKLY WRAPPED</h2>
+            <p class="panel-subtitle" id="w-period" style="margin:0;">Last 7 Days Summary</p>
+          </div>
+          <span class="wrapped-badge" id="w-badge">LOADING...</span>
+        </div>
+
+        <div id="w-body" style="display:none;">
+          <div style="margin-bottom:0.9rem; font-size:0.9rem; color:#cbd5e1;">
+            Top Legend: <strong id="w-top-legend" style="color:#ffbc0d;">-</strong> ·
+            Top Map: <strong id="w-top-map" style="color:#ffbc0d;">-</strong>
+          </div>
+
+          <div class="wrapped-kpis">
+            <div class="stat-tile"><span>Matches</span><strong id="w-matches">0</strong></div>
+            <div class="stat-tile"><span>Kills</span><strong id="w-kills">0</strong></div>
+            <div class="stat-tile"><span>Avg Damage</span><strong id="w-avg-dmg">0</strong></div>
+            <div class="stat-tile"><span>Net RP</span><strong id="w-rp">0</strong></div>
+          </div>
+
+          <div class="best-match-box" id="w-best-match">Best Match: -</div>
+        </div>
+
+        <p id="w-empty" style="display:none; color:#94a3b8; font-size:0.88rem; margin:0;"></p>
+      </div>
     </div>
   </div>
 
@@ -155,7 +293,7 @@
       const platform = params.get("platform") || "PC";
 
       const statusEl = document.getElementById("profile-status");
-      const cardEl = document.getElementById("profile-card");
+      const mainEl = document.getElementById("profile-main");
       const copyBtn = document.getElementById("copy-profile-link");
 
       copyBtn.addEventListener("click", async () => {
@@ -188,6 +326,128 @@
         return Number.isFinite(num) ? num.toLocaleString() : String(val);
       }
 
+      function renderTelemetryChart(wrappedData) {
+        const canvas = document.getElementById("profile-telemetry-chart");
+        const emptyEl = document.getElementById("chart-empty");
+        if (!canvas || !window.Chart) return;
+
+        if (!wrappedData || !wrappedData.hasData) {
+          emptyEl.style.display = "block";
+          canvas.style.display = "none";
+          return;
+        }
+
+        const avgKills = wrappedData.matchesAnalyzed
+          ? Number((wrappedData.totals.kills / wrappedData.matchesAnalyzed).toFixed(2))
+          : 0;
+        const avgDmg = Number(wrappedData.totals.avgDamage || 0);
+        const netRp = Number(wrappedData.totals.rpChange || 0);
+
+        new window.Chart(canvas, {
+          type: "bar",
+          data: {
+            labels: ["Matches", "Kills", "Avg DMG / 10", "Net RP / 10"],
+            datasets: [
+              {
+                label: "Weekly Wrapped Metrics",
+                data: [
+                  wrappedData.matchesAnalyzed || 0,
+                  wrappedData.totals.kills || 0,
+                  Math.round(avgDmg / 10),
+                  Math.round(netRp / 10)
+                ],
+                backgroundColor: [
+                  "rgba(255, 107, 0, 0.7)",
+                  "rgba(0, 255, 157, 0.7)",
+                  "rgba(255, 188, 13, 0.7)",
+                  netRp >= 0 ? "rgba(46, 204, 113, 0.7)" : "rgba(239, 68, 68, 0.7)"
+                ],
+                borderColor: ["#ff6b00", "#00ff9d", "#ffbc0d", netRp >= 0 ? "#2ecc71" : "#ef4444"],
+                borderWidth: 1,
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => {
+                    if (ctx.dataIndex === 2) return `Avg DMG: ${avgDmg}`;
+                    if (ctx.dataIndex === 3) return `Net RP: ${netRp >= 0 ? "+" : ""}${netRp}`;
+                    return `${ctx.label}: ${ctx.raw}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { ticks: { color: "#cbd5e1", font: { size: 11 } }, grid: { color: "rgba(255,255,255,0.05)" } },
+              y: { ticks: { color: "#94a3b8", font: { size: 11 } }, grid: { color: "rgba(255,255,255,0.08)" } }
+            }
+          }
+        });
+
+        document.getElementById("chart-subtitle").textContent =
+          `Elmúlt ${wrappedData.periodDays} nap · Átlag ${avgKills} kill/meccs · ${avgDmg} DMG`;
+      }
+
+      async function loadWeeklyWrapped(uid) {
+        const badgeEl = document.getElementById("w-badge");
+        const bodyEl = document.getElementById("w-body");
+        const emptyEl = document.getElementById("w-empty");
+
+        if (!uid) {
+          badgeEl.textContent = "NO UID";
+          emptyEl.textContent = "Ehhez a játékoshoz nem érhető el UID a Weekly Wrapped lekéréséhez.";
+          emptyEl.style.display = "block";
+          renderTelemetryChart(null);
+          return;
+        }
+
+        try {
+          const res = await fetch(`${apiBase}/api/session/weekly-wrapped/${encodeURIComponent(uid)}`);
+          const wData = await res.json();
+
+          if (!wData.hasData) {
+            badgeEl.textContent = "NO DATA";
+            emptyEl.textContent = wData.message || "Nincs rögzített session adat az elmúlt 7 napból.";
+            emptyEl.style.display = "block";
+            renderTelemetryChart(null);
+            return;
+          }
+
+          document.getElementById("w-top-legend").textContent = wData.topLegend || "-";
+          document.getElementById("w-top-map").textContent = wData.topMap || "-";
+          document.getElementById("w-matches").textContent = wData.matchesAnalyzed;
+          document.getElementById("w-kills").textContent = wData.totals.kills;
+          document.getElementById("w-avg-dmg").textContent = wData.totals.avgDamage;
+
+          const rpEl = document.getElementById("w-rp");
+          const rpVal = wData.totals.rpChange;
+          rpEl.textContent = rpVal > 0 ? `+${rpVal}` : rpVal;
+          rpEl.style.color = rpVal >= 0 ? "#2ecc71" : "#ef4444";
+
+          const bm = wData.bestMatch;
+          const rpClass = bm.rpChange >= 0 ? "rp-positive" : "rp-negative";
+          const rpSign = bm.rpChange > 0 ? "+" : "";
+          document.getElementById("w-best-match").innerHTML =
+            `<strong>BEST MATCH:</strong> ${bm.map} (${bm.legend}) · ${bm.kills} Kills · ${bm.damage} DMG · <span class="${rpClass}">${rpSign}${bm.rpChange} RP</span>`;
+
+          badgeEl.textContent = `${wData.periodDays}D LIVE`;
+          document.getElementById("w-period").textContent = `Last ${wData.periodDays} Days Summary`;
+          bodyEl.style.display = "block";
+          renderTelemetryChart(wData);
+        } catch (err) {
+          badgeEl.textContent = "ERROR";
+          emptyEl.textContent = "Nem sikerült betölteni a Weekly Wrapped adatokat.";
+          emptyEl.style.display = "block";
+          renderTelemetryChart(null);
+        }
+      }
+
       try {
         const res = await fetch(
           `${apiBase}/api/player?player=${encodeURIComponent(name)}&platform=${encodeURIComponent(platform)}`
@@ -214,10 +474,12 @@
 
         const rankName = data.global?.rank?.rankName
           ? `${data.global.rank.rankName} ${data.global.rank.rankDiv || ""}`.trim()
+          : data.rank?.rankName
+          ? `${data.rank.rankName} ${data.rank.rankDiv || ""}`.trim()
           : data.rank || "-";
         document.getElementById("p-rank-name").textContent = rankName;
 
-        const rankImg = data.global?.rank?.rankImg || data.rankImg;
+        const rankImg = data.global?.rank?.rankImg || data.rank?.rankImg || data.rankImg;
         if (rankImg) {
           const el = document.getElementById("p-rank-img");
           el.src = rankImg;
@@ -237,8 +499,7 @@
         }
 
         const trackers = data.legends?.selected?.data || data.trackers || [];
-        const grid = document.getElementById("p-stats-grid");
-        grid.innerHTML = trackers
+        document.getElementById("p-stats-grid").innerHTML = trackers
           .map(
             (t) => `
             <div class="stat-tile">
@@ -249,7 +510,10 @@
           .join("");
 
         statusEl.style.display = "none";
-        cardEl.style.display = "block";
+        mainEl.style.display = "block";
+
+        const uid = data.global?.uid || data.uid || localStorage.getItem("lastTrackedUid");
+        await loadWeeklyWrapped(uid);
       } catch (err) {
         statusEl.textContent = `Hiba a profil betöltésekor: ${err.message}`;
       }
