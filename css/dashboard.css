@@ -1065,3 +1065,14 @@
   box-sizing: border-box;
   grid-column: 1 / -1; 
 }
+
+#live-session-tracker,
+#weekly-wrapped-card,
+.session-tracker-card,
+.weekly-wrapped-card {
+  width: 100%;
+  max-width: 100%;
+  min-height: 290px;
+  box-sizing: border-box;
+  grid-column: 1 / -1;
+}
