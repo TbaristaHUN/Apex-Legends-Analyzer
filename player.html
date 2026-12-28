@@ -181,7 +181,6 @@
               ? "http://localhost:3000"
               : "https://apex-legends-analyzer-1.onrender.com");
 
-      // Biztonságos számformázás (nem lesz NaN a vesszős stringektől sem)
       function formatStatValue(val) {
         if (val === null || val === undefined || val === "") return "-";
         const cleaned = String(val).replace(/,/g, "").trim();
@@ -202,12 +201,16 @@
           data.global?.platform || data.platform || platform;
         document.getElementById("p-level").textContent =
           data.global?.level ?? data.level ?? "-";
-        document.getElementById("p-legend").textContent =
-          data.legends?.selected?.LegendName ||
-          data.legend ||
+
+        const legendObj = data.legends?.selected || (typeof data.legend === "object" ? data.legend : {}) || {};
+        const legendName =
+          (typeof data.legend === "string"
+            ? data.legend
+            : legendObj.LegendName || legendObj.name) ||
           data.mainLegend ||
           data.selectedLegend ||
           "-";
+        document.getElementById("p-legend").textContent = legendName;
 
         const rankName = data.global?.rank?.rankName
           ? `${data.global.rank.rankName} ${data.global.rank.rankDiv || ""}`.trim()
@@ -222,7 +225,9 @@
         }
 
         const legendImg =
-          data.legends?.selected?.ImgAssets?.icon ||
+          legendObj?.ImgAssets?.icon ||
+          legendObj?.icon ||
+          legendObj?.img ||
           data.legendImg ||
           data.legendIcon;
         if (legendImg) {
