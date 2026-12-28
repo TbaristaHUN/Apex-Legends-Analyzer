@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex//Analyzer — Player Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    body {
+      background: #0b0f19;
+      color: #f8fafc;
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      padding: 2rem 1rem 4rem;
+    }
+    .profile-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .profile-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .profile-card-hero {
+      background: linear-gradient(145deg, #111827, #0f172a);
+      border: 1px solid rgba(255, 107, 0, 0.45);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+    }
+    .hero-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 1.5rem;
+    }
+    .hero-legend-img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 6px;
+      border: 1px solid rgba(255, 107, 0, 0.3);
+    }
+    .hero-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      margin: 0 0 0.4rem;
+      color: #ff6b00;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .hero-rank-box {
+      margin-left: auto;
+      text-align: center;
+    }
+    .hero-rank-img {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+    }
+    .hero-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .stat-tile {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 107, 0, 0.25);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .stat-tile span {
+      display: block;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 0.35rem;
+    }
+    .stat-tile strong {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.35rem;
+      color: #ffbc0d;
+    }
+    .profile-status {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #94a3b8;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="profile-wrapper">
+    <div class="profile-topbar">
+      <a href="analyze.html" style="color:#ffbc0d; text-decoration:none; font-family:'Orbitron', sans-serif; font-size:0.85rem;">← VISSZA A DASHBOARDRA</a>
+      <button id="copy-profile-link" type="button" style="background:rgba(255,188,13,0.12); border:1px solid #ffbc0d; color:#ffbc0d; padding:6px 14px; border-radius:6px; cursor:pointer; font-family:'Orbitron', sans-serif; font-size:0.75rem;">
+        🔗 LINK MÁSOLÁSA
+      </button>
+    </div>
+
+    <div id="profile-status" class="profile-status">Játékosprofil betöltése...</div>
+
+    <div id="profile-card" class="profile-card-hero" style="display:none;">
+      <div class="hero-header">
+        <img id="p-legend-img" src="" alt="Legend" class="hero-legend-img" style="display:none;" />
+        <div>
+          <h1 id="p-name" class="hero-name">-</h1>
+          <div class="hero-meta">
+            <span class="meta-pill">Platform: <strong id="p-platform">PC</strong></span>
+            <span class="meta-pill">Main Legend: <strong id="p-legend">-</strong></span>
+            <span class="meta-pill">Level: <strong id="p-level">-</strong></span>
+          </div>
+        </div>
+        <div class="hero-rank-box">
+          <img id="p-rank-img" src="" alt="Rank" class="hero-rank-img" style="display:none;" />
+          <div id="p-rank-name" style="font-family:'Orbitron', sans-serif; font-size:0.85rem; color:#ffbc0d;">-</div>
+        </div>
+      </div>
+
+      <div id="p-stats-grid" class="hero-stats-grid"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script>
+    (async () => {
+      const params = new URLSearchParams(window.location.search);
+      const name = params.get("name") || params.get("player");
+      const platform = params.get("platform") || "PC";
+
+      const statusEl = document.getElementById("profile-status");
+      const cardEl = document.getElementById("profile-card");
+      const copyBtn = document.getElementById("copy-profile-link");
+
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          copyBtn.textContent = "✅ LINK MÁSOLVA!";
+          setTimeout(() => (copyBtn.textContent = "🔗 LINK MÁSOLÁSA"), 2000);
+        } catch {
+          prompt("Másold ki a linket:", window.location.href);
+        }
+      });
+
+      if (!name) {
+        statusEl.textContent = "Hiányzik a játékosnév az URL-ből (pl. ?name=TBaristaHUN&platform=PC).";
+        return;
+      }
+
+      const apiBase =
+        typeof API_BASE_URL !== "undefined"
+          ? API_BASE_URL
+          : window.ApexAnalyzer?.baseUrl ||
+            (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+              ? "http://localhost:3000"
+              : "https://apex-legends-analyzer-1.onrender.com");
+
+      try {
+        const res = await fetch(
+          `${apiBase}/api/player?player=${encodeURIComponent(name)}&platform=${encodeURIComponent(platform)}`
+        );
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Játékos nem található.");
+
+        document.getElementById("p-name").textContent = data.global?.name || data.name || name;
+        document.getElementById("p-platform").textContent = data.global?.platform || platform;
+        document.getElementById("p-level").textContent = data.global?.level ?? "-";
+        document.getElementById("p-legend").textContent = data.legends?.selected?.LegendName || data.mainLegend || "-";
+
+        const rankName = data.global?.rank?.rankName
+          ? `${data.global.rank.rankName} ${data.global.rank.rankDiv || ""}`.trim()
+          : data.rank || "-";
+        document.getElementById("p-rank-name").textContent = rankName;
+
+        const rankImg = data.global?.rank?.rankImg || data.rankImg;
+        if (rankImg) {
+          const el = document.getElementById("p-rank-img");
+          el.src = rankImg;
+          el.style.display = "inline-block";
+        }
+
+        const legendImg = data.legends?.selected?.ImgAssets?.icon || data.legendImg;
+        if (legendImg) {
+          const el = document.getElementById("p-legend-img");
+          el.src = legendImg;
+          el.style.display = "block";
+        }
+
+        const trackers = data.legends?.selected?.data || data.trackers || [];
+        const grid = document.getElementById("p-stats-grid");
+        grid.innerHTML = trackers
+          .map(
+            (t) => `
+            <div class="stat-tile">
+              <span>${t.name || "Stat"}</span>
+              <strong>${Number(t.value ?? 0).toLocaleString()}</strong>
+            </div>`
+          )
+          .join("");
+
+        statusEl.style.display = "none";
+        cardEl.style.display = "block";
+      } catch (err) {
+        statusEl.textContent = `Hiba a profil betöltésekor: ${err.message}`;
+      }
+    })();
+  </script>
+</body>
+</html>
