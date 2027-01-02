@@ -51,6 +51,38 @@
             background: #ff6b00;
             color: #0f172a;
         }
+        .roadmap-floating-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 145px;
+            z-index: 9998;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255, 107, 0, 0.5);
+            border-radius: 999px;
+            color: #e5e7eb;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            backdrop-filter: blur(6px);
+            transition: all 0.2s ease;
+        }
+        .roadmap-floating-btn:hover {
+            background: rgba(255, 107, 0, 0.15);
+            border-color: #ff6b00;
+            color: #ffffff;
+        }
+        .roadmap-pulse-dot {
+            width: 7px;
+            height: 7px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22c55e;
+        }
     </style>
 </head>
 
@@ -68,6 +100,11 @@
             <li>
                 <a href="meta.html" class="dash-btn" data-i18n="nav.meta">
                     Pro Meta Radar
+                </a>
+            </li>
+            <li>
+                <a href="roadmap.html" class="dash-btn">
+                    Roadmap
                 </a>
             </li>
             <li>
@@ -243,6 +280,8 @@
 
         <a href="meta.html" data-i18n="nav.meta">Pro Meta Radar</a>
 
+        <a href="roadmap.html">Roadmap &amp; Updates</a>
+
     </nav>
 
     <p class="footer-copy">
@@ -264,6 +303,11 @@
     </p>
 
 </footer>
+
+<a href="roadmap.html" class="roadmap-floating-btn">
+    <span class="roadmap-pulse-dot"></span>
+    ROADMAP
+</a>
 
 <script src="js/config.js"></script>
 <script src="js/i18n.js"></script>
